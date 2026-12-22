@@ -1,0 +1,6 @@
+# Never commit: booking numbers, amounts and payment details live here.
+# This repo is public and GitHub Pages serves every committed file.
+private/
+
+.DS_Store
+logs/
