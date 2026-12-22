@@ -652,8 +652,8 @@ const schedules = {
     { time: '11:45 AM', title: 'Lunch by the pool', dur: '1h' },
     { time: '12:45 PM', title: 'Pool, sit out the heat', dur: '4h' },
     { time: '4:45 PM', title: 'Rest and change', dur: '35m', note: 'No shorts or sandals tonight' },
-    { time: '5:20 PM', title: 'Over to the Banyan Tree', dur: '25m', kind: 'transit', note: 'Sathorn, well clear of the Coronation Day closures in the old city' },
-    { time: '5:45 PM', title: 'Vertigo, 61st floor', map: 'Vertigo, Banyan Tree Bangkok', dur: '1h 45m', note: 'Sunset 6:34. Open air', key: true },
+    { time: '5:35 PM', title: 'Over to the Banyan Tree', dur: '25m', kind: 'transit', note: 'Sathorn, well clear of the Coronation Day closures in the old city' },
+    { time: '6:00 PM', title: 'Vertigo, 61st floor', map: 'Vertigo, Banyan Tree Bangkok', dur: '1h 30m', note: 'Sunset 6:34. Open air', key: true },
     { time: '7:35 PM', title: 'Walk across Sathorn', dur: '15m', kind: 'transit' },
     { time: '7:50 PM', title: 'Supanniga Eating Room', map: 'Supanniga Eating Room Sathorn, Bangkok', dur: '1h 45m', note: 'Family recipes from Trat and Isaan. No tasting menu, order too much', key: true },
     { time: '9:40 PM', title: 'Grab home', dur: '15m', kind: 'transit' },
@@ -1213,7 +1213,7 @@ function planHTML(){
       if(it.url&&s!=='paid')l2.push('<a href="'+E(it.url)+'" target="_blank" rel="noopener">official site</a>');
       if(s==='budget')l2.push('spending money');
       if(s==='paid')amt='<span class="out">−'+usd(amountOf(it))+'</span>';
-      else if(s==='booked')amt='<span class="out">−'+usd(amountOf(it))+'</span><span class="tag out">Booked</span>';
+      else if(s==='booked')amt=amountOf(it)?'<span class="out">−'+usd(amountOf(it))+'</span><span class="tag out">Booked</span>':'<span class="tag">Reserved</span>';
       else amt='<span class="muted">'+(it.est?'~'+usd0(it.est):'—')+'</span>';
       h+=fhRow(ck,E(it.name),l2.join(' · ')+(it.todo&&s!=='paid'?'<div class="warn-t">→ '+E(it.todo)+'</div>':''),amt);
     });
