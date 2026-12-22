@@ -1,6 +1,6 @@
 // Honeymoon planner: local server at http://localhost:4748, bound to 127.0.0.1 only.
 // Serves the same site GitHub Pages does, plus local-only data the public copy never has:
-//   /local/bookings.json  private/bookings.json (what's booked, totals, when it charges, cancel-by dates)
+//   /local/plan.json      private/plan.json (the checklist: what to book, what's booked, totals, dates)
 //   /fh/api/...           the wedding & honeymoon fund in Finance Hub (http://127.0.0.1:4747), through a short
 //                         allowlist. The Money tab is the fund's only screen; Finance Hub keeps the data.
 // No dependencies: plain Node. Run with `node server.js`, or install the background service with
@@ -13,7 +13,7 @@ const path = require('node:path');
 const PORT = Number(process.env.PORT || 4748);
 const HOST = '127.0.0.1';
 const ROOT = __dirname;
-const BOOKINGS = path.join(ROOT, 'private', 'bookings.json');
+const PLAN = path.join(ROOT, 'private', 'plan.json');
 const FINANCE_HUB_PORT = 4747;
 // What the Money tab may ask Finance Hub for. Anything else gets a 404.
 const FH_ROUTES = [
@@ -83,10 +83,10 @@ const server = http.createServer((req, res) => {
   if (pathname.startsWith('/fh/')) return financeHub(req, res, url);
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   if (pathname === '/local/status') return json(res, 200, { ok: true });
-  if (pathname === '/local/bookings.json') {
-    return fs.readFile(BOOKINGS, 'utf8', (err, s) => {
-      if (err) return json(res, 404, { error: 'private/bookings.json not found' });
-      try { json(res, 200, JSON.parse(s)); } catch (e) { json(res, 500, { error: `private/bookings.json is not valid JSON: ${e.message}` }); }
+  if (pathname === '/local/plan.json') {
+    return fs.readFile(PLAN, 'utf8', (err, s) => {
+      if (err) return json(res, 404, { error: 'private/plan.json not found' });
+      try { json(res, 200, JSON.parse(s)); } catch (e) { json(res, 500, { error: `private/plan.json is not valid JSON: ${e.message}` }); }
     });
   }
   serveFile(res, pathname);

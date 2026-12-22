@@ -103,7 +103,7 @@ a{color:inherit}
 .tabs{position:relative;flex:none;z-index:50;background:var(--sand);padding-top:env(safe-area-inset-top)}
 .tabs-inner{max-width:960px;margin:0 auto;padding:0 var(--pad);display:flex;gap:22px;height:38px;align-items:center}
 @media(min-width:768px){.tabs-inner{gap:36px;height:44px}}
-.tab[data-tab="planning"]{margin-left:auto}
+.tab[data-tab="plan"]{margin-left:auto}
 .tab{background:none;border:none;padding:6px 0 5px;font-family:'Fraunces',Georgia,serif;font-size:15px;letter-spacing:.02em;color:var(--faint);cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
 .tab[aria-selected="true"]{color:var(--ink)}
 .tab[aria-selected="true"]::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink)}
@@ -234,44 +234,6 @@ a.pin .pi{display:inline-block;width:8px;height:11px;margin-left:5px;vertical-al
 .row.now::before{content:'';position:absolute;left:-12px;top:2px;bottom:14px;width:3px;border-radius:2px;background:var(--acc)}
 .row.now .row-time{color:var(--deep)}
 
-/* budget */
-.kpis{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:32px 0;margin-bottom:48px}
-@media(min-width:768px){.kpis{grid-template-columns:repeat(4,1fr);padding:40px 0;gap:0}}
-.kpi{text-align:center}
-.kpi-v{font-size:clamp(28px,8.5vw,56px);line-height:1;letter-spacing:-.02em}
-.kpi-s{margin-top:8px;font-size:12.5px}
-.kpi-l{margin-top:8px;font-size:11px;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
-.barwrap{margin-bottom:64px}
-.bar-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
-.bar-lab{font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--muted)}
-.bar-tot{font-family:'Fraunces',Georgia,serif;font-size:14px;color:var(--body-2)}
-.bar{display:flex;width:100%;height:14px;border-radius:2px;overflow:hidden;background:var(--line-2)}
-.legend{margin-top:20px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px}
-@media(min-width:768px){.legend{grid-template-columns:repeat(3,1fr)}}
-.lg{display:flex;align-items:flex-start;gap:10px;min-width:0}
-.lg i{width:10px;height:10px;border-radius:2px;flex-shrink:0;margin-top:4px}
-.lg span{font-size:13px;color:var(--body);line-height:1.3}
-.lg em{font-size:12px;color:var(--faint);font-style:normal}
-.callout{padding:18px 20px;border-radius:2px;border-left:2px solid;margin-bottom:48px}
-.callout-l{font-size:11px;text-transform:uppercase;letter-spacing:.25em;margin-bottom:8px;font-weight:500}
-.callout p{margin:0;font-size:14.5px;line-height:1.7;color:var(--body)}
-.cat{padding:32px 0;border-bottom:1px solid var(--line-2)}
-.cat:last-child{border-bottom:none}
-.cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:4px}
-.cat-n{font-family:'Fraunces',Georgia,serif;font-size:clamp(21px,5.6vw,30px);letter-spacing:-.02em;margin:0;font-weight:400}
-.cat-v{font-family:'Fraunces',Georgia,serif;font-size:clamp(21px,5.6vw,30px);letter-spacing:-.02em;white-space:nowrap}
-.cat-pct{font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--muted);margin-bottom:20px}
-.item{padding-bottom:14px;border-bottom:1px dotted var(--line-2);margin-bottom:14px}
-.item:last-of-type{border-bottom:none}
-.item-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
-.item-l{font-size:14.5px;color:var(--ink-soft)}
-.item-c{font-size:14.5px;color:var(--body);font-variant-numeric:tabular-nums;white-space:nowrap}
-.item-b{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
-.badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;text-transform:uppercase;letter-spacing:.15em;padding:2px 6px;border-radius:2px;font-weight:500}
-.badge.ok{background:var(--ok);color:var(--sand)}
-.badge.plan{border:1px solid var(--line);color:var(--muted)}
-.item-when{font-size:12.5px}
-.notes{font-size:13px;font-style:italic;padding:12px 16px;border-radius:2px;line-height:1.6}
 footer{border-top:1px solid var(--line-2);padding:24px 0 64px;font-size:12.5px;color:var(--muted);line-height:1.7;max-width:42rem}
 .pb{padding-bottom:64px}
 
@@ -345,36 +307,73 @@ footer{border-top:1px solid var(--line-2);padding:24px 0 64px;font-size:12.5px;c
 .a2hs .fin-note{margin:20px 0 0;font-size:12.5px;font-style:italic;color:var(--faint)}
 @media(display-mode:standalone){.a2hs{display:none!important}}
 
-/* Planning and Money on this Mac (localhost:4748): private bookings and the fund from Finance Hub */
-.badge.due{border:1px solid var(--ocean);color:var(--ocean)}
-.badge.warn{background:var(--alert);color:var(--sand)}
-.badge.when{border:1px solid var(--line);color:var(--body-2);text-transform:none;letter-spacing:.02em;font-size:12px}
-.item-sub{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.55}
-.item-sub.warn{color:var(--alert)}
-.item-est{font-size:12px;color:var(--faint);margin-right:8px}
-.item-act{display:flex;gap:6px;margin-left:auto}
-.money-figure{font-family:"Fraunces",Georgia,serif;font-size:clamp(44px,11vw,76px);line-height:1;letter-spacing:-.03em;color:var(--ink)}
-.money-sub{margin-top:10px;font-size:14px;color:var(--muted)}
-.money-sub b{color:var(--ink);font-weight:500}
-.bar i{display:block;height:100%}
-.seg-spent{background:var(--alert)}
-.seg-booked{background:var(--ocean)}
-.seg-free{background:var(--ok)}
-.seg-pledged{background:repeating-linear-gradient(135deg,var(--faint) 0 3px,transparent 3px 7px)}
-.check{font-size:13.5px;margin-top:18px;line-height:1.6}
-.check.ok{color:var(--ok)}
-.check.bad{color:var(--alert)}
-.mini-btn{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--shell);color:var(--body);padding:3px 9px;border-radius:2px;cursor:pointer;white-space:nowrap}
-.mini-btn:hover{border-color:var(--ink);color:var(--ink)}
-.pick{margin-top:10px;border:1px solid var(--line-2);border-radius:2px;max-height:260px;overflow:auto;background:var(--shell)}
-.pick button{display:flex;justify-content:space-between;gap:12px;width:100%;background:none;border:0;border-bottom:1px dotted var(--line-2);padding:9px 12px;font:inherit;font-size:13.5px;color:var(--body);cursor:pointer;text-align:left}
-.pick button:hover{background:var(--tint)}
-.pick .empty{padding:10px 12px;font-size:13px;color:var(--muted);font-style:italic}
-.m-sec{padding:32px 0;border-top:1px solid var(--line-2)}
-.m-sec h2{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:clamp(22px,5.6vw,28px);letter-spacing:-.02em;margin:0 0 4px}
-.m-sec .lead{font-size:13.5px;color:var(--muted);font-style:italic;margin:0 0 18px}
-.m-sec .lead a,.money-sub a{color:inherit;border-bottom:1px solid var(--line);text-decoration:none}
-.amt-in{color:var(--ok)}
+/* PLAN tab (this Mac only). Finance Hub's look, scoped to .fh so the trip pages keep theirs. */
+.fh{--bg:#f6f5f1;--surface:#fff;--surface-2:#f0eee8;--text:#191919;--muted:#666;--border:#e5e2da;--ghost:#b3ad9e;
+  --in:#008a17;--out:#ec4647;--in-text:#006c10;--out-text:#c62828;--in-wash:rgba(0,138,23,.08);--out-wash:rgba(236,70,71,.08);
+  --warn-bg:#fff4e5;--warn-text:#8a4b00;--focus:#257de0;
+  background:var(--bg);color:var(--text);font:14.5px/1.45 system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif;min-height:100%}
+@media (prefers-color-scheme:dark){.fh{--bg:#0f0f10;--surface:#191919;--surface-2:#232325;--text:#efefef;--muted:#9c9c9c;--border:#2e2e30;--ghost:#615e56;
+  --in:#3fb950;--out:#d63a3c;--in-text:#53c556;--out-text:#ff7b72;--in-wash:rgba(63,185,80,.12);--out-wash:rgba(214,58,60,.12);
+  --warn-bg:#2b2112;--warn-text:#f0b45a;--focus:#338ced}}
+.fh *{box-sizing:border-box}
+.fh-wrap{max-width:1240px;margin:0 auto;padding:22px 20px 40px}
+.fh h1,.fh h2{font-family:inherit;color:var(--text);margin:0}
+.fh h1{font-size:24px;font-weight:700;letter-spacing:-.015em;margin-bottom:14px;display:flex;align-items:baseline;gap:10px}
+.fh h2{font-size:15px;font-weight:650;margin-bottom:8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.fh .sub{font-size:12.5px;color:var(--muted);font-weight:400}
+.fh .muted{color:var(--muted)}
+.fh .in{color:var(--in-text)}
+.fh .out{color:var(--out-text)}
+.fh .warn-t{color:var(--warn-text)}
+.fh a{color:inherit}
+.fh .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin:0 0 14px;min-width:0}
+.fh .split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,1fr);gap:14px;align-items:start}
+.fh .split>.card{margin:0}
+@media (max-width:920px){.fh .split{grid-template-columns:1fr}}
+.fh .grp{display:flex;justify-content:space-between;gap:10px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 0;padding-bottom:4px}
+.fh .grp:first-of-type{margin-top:4px}
+.fh .li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--border)}
+.fh .grp+.li{border-top:0}
+.fh .grow{flex:1;min-width:0}
+.fh .l1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fh .l2{font-size:12.5px;color:var(--muted);margin-top:1px}
+.fh .amt{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fh .when{width:52px;flex:none;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.fh .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:6px;background:var(--surface-2);color:var(--muted);margin-left:6px;white-space:nowrap;vertical-align:1px}
+.fh .tag.warn{background:var(--warn-bg);color:var(--warn-text)}
+.fh .tag.out{background:var(--out-wash);color:var(--out-text)}
+.fh .ck{width:18px;height:18px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;line-height:1}
+.fh .ck.done{background:var(--in);color:#fff}
+.fh .ck.todo{box-shadow:inset 0 0 0 1.5px var(--ghost)}
+.fh .ck.warn{background:var(--warn-bg);color:var(--warn-text)}
+.fh .ck.budget{box-shadow:inset 0 0 0 1.5px var(--border)}
+.fh .btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:9px;padding:3px 9px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.fh .btn:hover{background:var(--surface-2)}
+.fh .figure{font-size:40px;font-weight:750;letter-spacing:-.025em;line-height:1.1;font-variant-numeric:tabular-nums}
+.fh .hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.fh .tw{position:relative;margin:16px 0 22px}
+.fh .thermo{display:flex;gap:2px;height:22px;border-radius:99px;overflow:hidden;background:var(--surface-2)}
+.fh .thermo i{display:block;height:100%}
+.fh .s-spent{background:var(--out)}
+.fh .s-booked{background:repeating-linear-gradient(135deg,var(--out) 0 5px,color-mix(in srgb,var(--out) 55%,transparent) 5px 9px)}
+.fh .s-planned{background:color-mix(in srgb,var(--out) 18%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--out) 40%,transparent)}
+.fh .s-free{background:var(--in)}
+.fh .tick{position:absolute;top:-4px;height:30px;width:2px;background:var(--text);border-radius:1px}
+.fh .tick-l{position:absolute;top:31px;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap}
+.fh .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
+.fh .key span{display:inline-flex;align-items:center;gap:6px}
+.fh .sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+.fh .sw.tick-sw{width:2px;height:12px;border-radius:1px;background:var(--text)}
+.fh .fcheck{margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:13px}
+.fh .info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:5px;border-radius:50%;border:1px solid var(--ghost);color:var(--muted);background:none;font:600 10px/1 inherit;font-family:Georgia,serif;font-style:italic;cursor:help;vertical-align:1px;padding:0}
+.fh .info::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:280px;padding:8px 10px;border-radius:8px;background:var(--text);color:var(--surface);font:400 12.5px/1.4 system-ui,-apple-system,sans-serif;font-style:normal;text-align:left;opacity:0;pointer-events:none;transition:opacity .12s;z-index:30}
+.fh .info:hover::after,.fh .info:focus::after{opacity:1}
+.fh .pick{margin:6px 0 4px 28px;border:1px solid var(--border);border-radius:9px;max-height:240px;overflow:auto}
+.fh .pick button{display:flex;justify-content:space-between;gap:12px;width:100%;background:none;border:0;border-top:1px solid var(--border);padding:7px 10px;font:inherit;font-size:13px;color:var(--text);cursor:pointer;text-align:left}
+.fh .pick button:first-child{border-top:0}
+.fh .pick button:hover{background:var(--surface-2)}
+.fh .wrap-rows .l1{white-space:normal}
+.fh .empty{color:var(--muted);padding:8px 0;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -729,108 +728,29 @@ const legMeta = {
 </script>
 <script>
 /* ==================================================================
-   BUDGET. Flip `booked: true` on a line the day you book it and the
-   Committed number moves. Costs are for two people unless noted.
-   ================================================================== */
-const budgetData = {
-  categories: [
-    {
-      name: 'Flights', estimate: 6350, accent: '#6B7F79', tint: '#EDF1EE',
-      items: [
-        { id: 'qatar', label: 'Qatar open jaw, 2 pax, DFW to Bali and Bangkok to DFW', cost: 2700, booked: true, bookBy: 'Booked. Seats chosen on all four legs, names as on the passports' },
-        { id: 'upgrades', label: 'Upgrade bids, the two overnight legs (Doha to Bali, Doha to Dallas)', cost: 3000, booked: false, bookBy: 'Bid when the window opens, about Feb 27. Charged only if it clears' },
-        { id: 'thai', label: 'Thai Airways TG432, Bali to Bangkok, 2 pax', cost: 400, booked: false, bookBy: 'Changeable fare. Book when the 2027 schedule loads' },
-        { id: 'lounge', label: 'Doha layover, Al Mourjan or Al Maha for two', cost: 250, booked: false, bookBy: 'Al Mourjan in Manage Booking about a month out, or Al Maha at the door' },
-      ],
-      notes: 'One open jaw ticket on Qatar metal: seats on every segment, bags through, and Qatar owns any misconnect. The Bali to Bangkok hop is a separate ticket and is not protected, so buy a fare you can change. Bid on the two overnight legs, not the Dallas departure: the 3 AM Doha to Bali flight is where lying flat changes how you arrive, and winning it includes the lounge. Set a reminder for roughly two months out and check Manage Booking. Nothing is charged unless a bid clears, and mid range bids clear more often than minimums.',
-    },
-    {
-      name: 'Lodging', estimate: 8846, accent: '#0C6B7D', tint: '#E3EFF1',
-      items: [
-        { id: 'six-senses', label: 'Six Senses Uluwatu, 4 nights, One Bedroom Cliff Pool Villa', cost: 4546, booked: true, bookBy: 'Booked direct with IHG. Night one is paid in mid April, the rest at checkout. Tell the resort: honeymoon, arrival time, both names, Rocka Edge Saturday, cinema Friday, the manta boat' },
-        { id: 'mandarin', label: 'Mandarin Oriental Bangkok, 5 nights, river view', cost: 4300, booked: false, bookBy: 'Book direct now. River view, honeymoon note, and a 4 PM checkout on Saturday' },
-      ],
-      notes: 'Six Senses is booked direct with IHG: check in at 3, checkout at noon, and late checkout for IHG members runs to 2 when there is room, so ask for 1 PM at check in. Staying to 6 costs half a night. Breakfast is not stated on the rate, so ask. Mandarin Oriental river view rooms run about THB 27,000 a night before extras, so the line here is realistic, not hopeful. Book it direct and ask for a 4 PM checkout on Saturday, which the last Bangkok day depends on. Six Senses: put everything in one email. They read it.',
-    },
-    {
-      name: 'Food & Drink', estimate: 3050, accent: '#2C6E49', tint: '#E7F1E9',
-      items: [
-        { id: 'food-bali', label: 'Bali, 4 days, on property pricing', cost: 1000, booked: false, bookBy: 'Pay as you go. Confirm breakfast is in the rate' },
-        { id: 'food-bangkok', label: 'Bangkok, 5 days, including Supanniga, Thipsamai and Yaowarat', cost: 800, booked: false, bookBy: 'Pay as you go. Street food is $2 to $5 a dish' },
-        { id: 'big-dinners', label: 'The two big dinners: Rocka Edge, then Sorn or Nusara', cost: 850, booked: false, bookBy: 'Sorn and Nusara: email on the 15th, online on the 25th of April. Sorn is prepaid in full' },
-        { id: 'bars', label: 'Bars: Cliff Bar, Single Fin, Bamboo Bar, Vertigo, Chinatown, Capella', cost: 400, booked: false, bookBy: 'Walk in. Vertigo enforces no shorts or sandals' },
-      ],
-      notes: 'Six Senses dining is resort priced: budget $250 a day for two once cocktails are in. Bangkok is where the dollar stretches: mid range sit down meals are $15 to $25 a head and even Sorn, three stars, costs a fraction of the same meal in Tokyo or New York. One long dinner only, and that is Sorn; Tuesday at Supanniga and Thursday at Thipsamai are the other two nights out and together cost a tenth of it. Sorn takes international applications by email at midnight Bangkok time on the 15th of the month before, which is noon in Dallas on April 14. Online seats open at noon Bangkok time on the 25th, midnight Dallas on the 24th. Full payment at booking, no cancellations, so if Nusara also lands, release it the same day. Put both windows in the calendar now.',
-    },
-    {
-      name: 'Activities & Experiences', estimate: 2435, accent: '#A2662B', tint: '#F7EEE0',
-      items: [
-        { id: 'manta', label: 'Manta trip, private boat through the resort excursion partner, Manta Point and a second site', cost: 450, booked: false, bookBy: 'Book with the villa, 4 to 8 weeks out. Saturday May 1, 7:30 AM. Confirm which harbor' },
-        { id: 'sundays', label: 'Sundays Beach Club, cabana and entry', cost: 250, booked: false, bookBy: 'Reserve a week or more ahead. Friday Apr 30, Golden Week' },
-        { id: 'spa-bali', label: 'Six Senses couples spa plus the Alchemy Bar', cost: 400, booked: false, bookBy: 'Book with the villa. Sunday 1 PM' },
-        { id: 'kecak', label: 'Uluwatu Temple entry and Kecak seats', cost: 60, booked: false, bookBy: 'Buy online in advance. Friday Apr 30, 6 PM' },
-        { id: 'cinema', label: 'Private Cinema Under the Stars', cost: 50, booked: false, bookBy: 'Ask when you book. Friday Apr 30, 8:45 PM. Optional' },
-        { id: 'spa-bangkok', label: 'Oriental Spa couples suite', cost: 400, booked: false, bookBy: 'Book 3 weeks ahead. Saturday 1:15 PM' },
-        { id: 'longtail', label: 'Private longtail, Thonburi klongs, 2.5 hours', cost: 120, booked: false, bookBy: 'Concierge arranges. Tuesday 9:15 AM' },
-        { id: 'amita', label: 'Amita Thai Cooking Class, 2 pax, pickup and boat included', cost: 220, booked: false, bookBy: 'Email Amita by early March, one group a day. Thursday May 6. Pick the menu when you book' },
-        { id: 'rajadamnern', label: 'Rajadamnern ringside, 2 seats', cost: 160, booked: false, bookBy: 'Thursday May 6, the traditional card. Book online 2 to 3 weeks out' },
-        { id: 'temples', label: 'Grand Palace, Wat Pho, Wat Saket, massage', cost: 60, booked: false, bookBy: 'Walk in. Palace gates at 8:30, the Golden Mount closes at 7' },
-        { id: 'jim-thompson', label: 'Jim Thompson House', cost: 15, booked: false, bookBy: 'Optional. Friday 10 AM. Walk in' },
-        { id: 'markets', label: 'Markets: Or Tor Kor, Chatuchak', cost: 150, booked: false, bookBy: 'Cash. Bring an empty bag' },
-        { id: 'buffer-experiences', label: 'Misc experiences buffer', cost: 100, booked: false, bookBy: 'As you go' },
-      ],
-      notes: 'The Grand Palace is closed May 4 for the Coronation Day ceremonies, which is why it sits on Wednesday and why Tuesday evening is in Sathorn, not the old city. Rajadamnern fights every night of the week, but Thursday is the traditional five round card and not a holiday, which is why the fights sit there; if that card ever moved, Tuesday\u2019s show and Vertigo would swap nights. May 1 to 5 is peak holiday week for Chinese and Japanese travelers, so anything with tickets (Kecak, the cabana, the fights) gets bought ahead. Use both concierges hard: Six Senses books the manta boat through its own partner, the Rocka Edge counter and the cinema, and the Mandarin Oriental concierge books the longtail, the stadium, and leans on restaurants that are otherwise hard to reach.',
-    },
-    {
-      name: 'Getting Around', estimate: 520, accent: '#7A6248', tint: '#F2ECE2',
-      items: [
-        { id: 'transfers-bali', label: 'Bali airport transfers, both ways', cost: 130, booked: false, bookBy: 'Pre arrange with the hotel' },
-        { id: 'harbor-car', label: 'Harbor round trip for the boat day', cost: 60, booked: false, bookBy: 'Hotel driver' },
-        { id: 'drivers-bali', label: 'Bali evening drivers (beach club, temple, Suluban)', cost: 80, booked: false, bookBy: 'Concierge arranges' },
-        { id: 'transfers-bangkok', label: 'Bangkok airport transfers, both ways', cost: 100, booked: false, bookBy: 'Pre arrange the hotel car. Traffic is unpredictable' },
-        { id: 'around-bangkok', label: 'Bangkok Grab, river boats, BTS', cost: 120, booked: false, bookBy: 'Pay as you go. Everything is cheap' },
-        { id: 'buffer-transport', label: 'Buffer', cost: 30, booked: false, bookBy: 'As you go' },
-      ],
-      notes: 'Do not rent a car in either place. In Bali use hotel drivers or Grab from the official pickup zones. In Bangkok the Chao Phraya Express from the Oriental pier is the fastest way to Chinatown and the temples, the hotel boat runs to Saphan Taksin BTS until about 10 PM, and Grab covers everything else for a few dollars.',
-    },
-    {
-      name: 'Paperwork & Protection', estimate: 980, accent: '#5B6B8A', tint: '#E8EAF1',
-      items: [
-        { id: 'evoa', label: 'Indonesia eVOA, 2 pax', cost: 70, booked: false, bookBy: 'Apply a week out at evisa.imigrasi.go.id' },
-        { id: 'levy', label: 'Bali tourism levy, 2 pax', cost: 20, booked: false, bookBy: 'Pay online at lovebali.baliprov.go.id, keep the QR' },
-        { id: 'insurance', label: 'Travel insurance, trip interruption and medical', cost: 600, booked: false, bookBy: 'Buy the week you book. Check volcanic ash and airspace closure wording' },
-        { id: 'tips', label: 'Tips: drivers, spa, boat crew, guides', cost: 250, booked: false, bookBy: 'Small notes in both currencies' },
-        { id: 'esim', label: 'eSIM, Indonesia and Thailand, 2 phones', cost: 40, booked: false, bookBy: 'Install before you fly' },
-      ],
-      notes: 'Bali flights have been cancelled by volcanic ash several times in the last two years, most recently on September 6, 2026. The Doha to Bali arrival is protected by the Qatar ticket; the separate Bali to Bangkok flight is not. Insurance that covers a lost night and a rebooked hop is the cheapest line on this page relative to what it protects.',
-    },
-  ],
-};
-
-/* ==================================================================
    ESSENTIALS. Fill the blanks as bookings land.
    ================================================================== */
 const essentials = {
   flights: [
-    { id: 'qatar', when: 'Tue Apr 27', what: 'Qatar QR732, Dallas Fort Worth 10:50 PM to Doha 9:20 PM Wednesday', conf: '' },
-    { id: 'qatar', when: 'Thu Apr 29', what: 'Qatar QR962, Doha 3:05 AM to Denpasar 5:35 PM. Same ticket', conf: '' },
-    { id: 'thai', when: 'Mon May 3', what: 'Thai Airways TG432, Denpasar 4:55 PM to Bangkok 8:05 PM. Separate ticket', conf: '' },
-    { id: 'qatar', when: 'Sat May 8', what: 'Qatar QR829, Bangkok 9:05 PM to Doha 11:40 PM', conf: '' },
-    { id: 'qatar', when: 'Sun May 9', what: 'Qatar QR731, Doha 1:50 AM to Dallas Fort Worth 9:50 AM', conf: '' },
+    { id: 'qatar', when: 'Tue Apr 27', what: 'Qatar QR732, Dallas Fort Worth 10:50 PM to Doha 9:20 PM Wednesday' },
+    { id: 'qatar', when: 'Thu Apr 29', what: 'Qatar QR962, Doha 3:05 AM to Denpasar 5:35 PM. Same ticket' },
+    { id: 'thai', when: 'Mon May 3', what: 'Thai Airways TG432, Denpasar 4:55 PM to Bangkok 8:05 PM. Separate ticket' },
+    { id: 'qatar', when: 'Sat May 8', what: 'Qatar QR829, Bangkok 9:05 PM to Doha 11:40 PM' },
+    { id: 'qatar', when: 'Sun May 9', what: 'Qatar QR731, Doha 1:50 AM to Dallas Fort Worth 9:50 AM' },
   ],
   hotels: [
     {
       id: 'six-senses', name: 'Six Senses Uluwatu', map: 'Six Senses Uluwatu, Bali',
       addr: 'Jalan Goa Lempeh, Banjar Dinas Kangin, Pecatu, Uluwatu, Bali 80361',
       local: 'For drivers: Six Senses Uluwatu, Jalan Goa Lempeh, Pecatu',
-      tel: '+62 361 2090300', nights: 'Thu Apr 29 to Mon May 3. Check in 3 PM, checkout noon. Ask for 1 PM; IHG members get to 2 when there is room', conf: '',
+      tel: '+62 361 2090300', nights: 'Thu Apr 29 to Mon May 3. Check in 3 PM, checkout noon. Ask for 1 PM; IHG members get to 2 when there is room',
       asks: ['Honeymoon note and villa flowers on night one', 'Arrival time (Qatar lands at 5:35, so about 7:30) and both names on the reservation', 'Rocka Edge counter Saturday 7 PM, eight seats, so lock it now', 'Manta trip Saturday through the resort excursion partner: private boat, 7:30 AM, Manta Point first, Gamat Bay or Manta Bay second, and which harbor', 'Cliff Bar table Friday 7:30 PM after the Kecak', 'Private Cinema Under the Stars Friday 8:45 PM, optional', 'Couples spa and Alchemy Bar Sunday 1 PM', 'Airport cars both ways, the harbor car Saturday, a five minute run to Karang Boma at 5:30 that evening, evening drivers'],
     },
     {
       id: 'mandarin', name: 'Mandarin Oriental Bangkok', map: 'Mandarin Oriental, Bangkok',
       addr: '48 Oriental Avenue, Charoen Krung Soi 40, Bang Rak, Bangkok 10500',
       local: 'โรงแรมแมนดาริน โอเรียนเต็ล กรุงเทพ · ซอยเจริญกรุง 40 (โอเรียนเต็ล อเวนิว) บางรัก',
-      tel: '+66 2 659 9000', nights: 'Mon May 3 to Sat May 8. Check in 3 PM. Ask for a 4 PM checkout on Saturday when you book', conf: '',
+      tel: '+66 2 659 9000', nights: 'Mon May 3 to Sat May 8. Check in 3 PM. Ask for a 4 PM checkout on Saturday when you book',
       asks: ['River view room, honeymoon note', 'Airport cars both ways', 'Private longtail from the Oriental pier Tuesday 9:15 AM, the Bangkok Noi loop, back to the hotel', 'Vertigo table Tuesday 5:45 PM, then Supanniga Eating Room Sathorn at 7:50', 'Rajadamnern ringside for Thursday May 6', 'Bamboo Bar table Monday 10:15 PM', 'Oriental Spa couples suite Saturday 1:15 PM', 'Help with Sorn or Nusara for Friday'],
     },
   ],
@@ -862,17 +782,6 @@ const essentials = {
     { t: 'Thailand', d: '191 police, 1669 ambulance, 1155 tourist police. Bumrungrad International +66 2 066 8888. BNH Hospital in Silom, ten minutes from the hotel, +66 2 022 0700. US Embassy Bangkok +66 2 205 4000.' },
     { t: 'Qatar Airways, US', d: '+1 877 777 2827. The booking reference is the only thing they will ask for.' },
     { t: 'Cards and insurance', d: 'Numbers on the back of each card, and the insurer 24 hour line in your wallet. Verify every number here the week before you fly.' },
-  ],
-  keyDates: [
-    { t: 'Now', d: 'Mandarin Oriental, booked direct with a 4 PM Saturday checkout. Thai TG432 on a changeable fare. Travel insurance with volcanic ash and trip interruption cover. Answer the Six Senses welcome email: honeymoon, arrival time, both names.' },
-    { t: 'When it is announced', d: 'Princess Bajrakitiyabha lies in state at the Grand Palace and her royal cremation date is not yet set. If it lands on May 5 to 7 the Grand Palace, Wat Pho and Tha Tien close for days: move the palace to Friday morning or let it go. Check royalgrandpalace.th the week before regardless.' },
-    { t: 'By early March', on: '2027-03-01', d: 'Manta boat through the resort partner, Rocka Edge, Cinema Under the Stars, Sundays cabana, Kecak seats online, Amita by email (one group a day), Oriental Spa, Rajadamnern seats for Thursday, the longtail.' },
-    { t: 'About Feb 27', on: '2027-02-27', d: 'Qatar upgrade bidding opens. Bid the two overnight legs.' },
-    { t: 'Apr 14, noon Dallas', on: '2027-04-14', d: 'Sorn and Nusara application emails. Their 15th, midnight Bangkok.' },
-    { t: 'Apr 20 to 22', on: '2027-04-20', d: 'eVOA applications. Pay the Bali levy. Install the eSIMs.' },
-    { t: 'Apr 24, midnight Dallas', on: '2027-04-24', d: 'Sorn online seats open on TableCheck.' },
-    { t: 'Apr 26 to 29', on: '2027-04-26', d: 'All Indonesia arrival forms, one each.' },
-    { t: 'Apr 30 to May 3', on: '2027-04-30', d: 'Thailand Digital Arrival Cards, one each.' },
   ],
   packing: [
     'Reef safe sunscreen, rash guards, a dry bag, motion tablets for the crossing',
@@ -1116,13 +1025,13 @@ function essentialsHTML(){
    +'<div class="dates d">Bookings, papers, numbers and what to wear</div></header><section class="wrap pb">';
 
   h+='<div class="ess"><h2 class="d">Flights</h2><p class="lead">All times local.</p><ul>';
-  e.flights.forEach(function(f){h+=li(f.when,f.what,null,confLine(f.id,f.conf))});
+  e.flights.forEach(function(f){h+=li(f.when,f.what,null,confLine(f.id))});
   h+='</ul><div class="row2"><button class="btn primary" id="ics-btn"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 7h12M5 1.5v3M11 1.5v3"/></svg>Add the whole trip to Calendar</button></div>'
    +'<p class="wxline">Every timed stop becomes an event in the right time zone. Open the file on your phone and pick the calendar you share.</p></div>';
 
   h+='<div class="ess"><h2 class="d">Hotels</h2><p class="lead">Show the local line to any driver.</p>';
   e.hotels.forEach(function(ho){
-    h+='<div class="card"><h3>'+place(ho.name,ho.map)+'</h3><div class="addr">'+E(ho.addr)+'<br><span class="th">'+E(ho.local)+'</span><br>'+E(ho.nights)+'<br><i>'+E(confLine(ho.id,ho.conf))+'</i>'+'</div>'
+    h+='<div class="card"><h3>'+place(ho.name,ho.map)+'</h3><div class="addr">'+E(ho.addr)+'<br><span class="th">'+E(ho.local)+'</span><br>'+E(ho.nights)+(confLine(ho.id)?'<br>'+E(confLine(ho.id)):'')+'</div>'
      +'<div class="row2"><a class="btn" href="tel:'+E(ho.tel.replace(/\s/g,''))+'"><svg viewBox="0 0 16 16"><path d="M3 2h3l1.5 3.5L6 7a8 8 0 0 0 3 3l1.5-1.5L14 10v3a1 1 0 0 1-1 1A11 11 0 0 1 2 3a1 1 0 0 1 1-1z"/></svg>'+E(ho.tel)+'</a>'
      +'<a class="btn" href="https://maps.apple.com/?q='+encodeURIComponent(ho.map)+'" target="_blank" rel="noopener">'+PIN+' Open in Maps</a></div>'
      +'<ul style="margin-top:14px">'+ho.asks.map(function(a){return '<li>'+E(a)+'</li>'}).join('')+'</ul></div>';
@@ -1131,10 +1040,6 @@ function essentialsHTML(){
 
   h+='<div class="ess"><h2 class="d">Papers</h2><p class="lead">Three QR codes for Bali, one for Bangkok, and passports that match the tickets.</p><ul>';
   e.docs.forEach(function(x){h+=li(x.t,x.d,x.url)});
-  h+='</ul></div>';
-
-  h+='<div class="ess key-dates"><h2 class="d">When to book what</h2><ul>';
-  e.keyDates.forEach(function(x){h+=li(x.t,x.d)});
   h+='</ul></div>';
 
   h+='<div class="ess"><h2 class="d">Money and tipping</h2><ul>';
@@ -1170,232 +1075,191 @@ function essentialsHTML(){
 }
 
 /* ==================================================================
-   ON THIS MAC. At localhost:4748 the page also reads private/bookings.json
-   (what's booked, when it charges, cancel-by dates) and the wedding &
-   honeymoon fund from Finance Hub (real charges from the bank feeds).
-   The public copy has none of it: no Money tab, no confirmation numbers,
-   no amounts paid.
+   PLAN, this Mac only (localhost:4748). One checklist (private/plan.json)
+   against the money (the wedding & honeymoon fund in Finance Hub, with
+   real charges from the bank feeds). The public copy never has this tab.
    ================================================================== */
 var LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-var LD={loaded:false,bookings:null,fund:null};
+var PL={loaded:false,plan:null,fund:null};
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var VIA_SUB={resort:'through Six Senses',hotel:'through the Mandarin',online:'online',email:'by email',qatar:'Qatar Manage Booking'};
+var VIA={resort:'Through Six Senses',hotel:'Through the Mandarin',online:'Online',email:'By email',qatar:'Qatar Manage Booking',direct:'Book',buy:'Buy'};
 function dShort(iso){var p=isoParts(iso);return MON[p.m-1]+' '+p.d}
-function cents(n){return '$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function whenFrom(iso){var n=daysBetween(todayLocalISO(),iso);return n===0?'today':n===1?'tomorrow':n<0?(-n)+' days ago':'in '+n+' days'}
-function bookings(){return (LD.bookings&&LD.bookings.bookings)||[]}
-function bookingFor(id){if(!id)return null;var b=bookings();for(var i=0;i<b.length;i++)if(b[i].id===id)return b[i];return null}
-function paidOf(b){return (b.payments||[]).reduce(function(s,p){return s+(p.status==='paid'?p.amount:0)},0)}
-function toComeOf(b){return Math.max((b.total||0)-paidOf(b),0)}
-function counts(b){return b.counts!==false&&(b.status==='paid'||b.status==='booked')}
-function nextPayment(b){var n=null;(b.payments||[]).forEach(function(p){if(p.status!=='paid'&&(!n||p.date<n.date))n=p});return n}
-function isBooked(id){
-  var b=bookingFor(id);if(b)return counts(b);
-  for(var i=0;i<budgetData.categories.length;i++){var it=budgetData.categories[i].items.filter(function(x){return x.id===id})[0];if(it)return !!it.booked}
-  return false;
-}
-function confLine(id,conf){var b=bookingFor(id);if(b&&b.conf&&counts(b))return 'Confirmation '+b.conf;if(conf)return 'Confirmation '+conf;return isBooked(id)?'Booked':'Not booked yet'}
-// Finance Hub, through this Mac's planner server (it only passes a short list of fund requests).
+function usd(n){return '$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function usd0(n){return '$'+Math.round(Math.abs(n)).toLocaleString('en-US')}
+function info(t){return '<button type="button" class="info" data-tip="'+E(t)+'" aria-label="'+E(t)+'">i</button>'}
+function items(){return (PL.plan&&PL.plan.items)||[]}
+function itemById(id){var a=items();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+function st(it){return it.status||'todo'}
+function isNow(d){return d==='now'||d<todayLocalISO()}
+// Essentials: confirmation numbers show only on this Mac.
+function confLine(id){var it=LOCAL&&itemById(id);return it&&it.conf&&(st(it)==='paid'||st(it)==='booked')?'Confirmation '+it.conf:''}
+// Finance Hub, through this Mac's planner server (it passes only a short list of fund requests).
 function fh(path,opts){
   opts=opts||{};var h={'X-Planner':'1'};if(opts.body)h['Content-Type']='application/json';
   return fetch('/fh'+path,{method:opts.method||'GET',headers:h,body:opts.body?JSON.stringify(opts.body):undefined,cache:'no-store'})
     .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw new Error(j.error||('Finance Hub answered '+r.status));return j})});
 }
-function loadLocal(){
+function loadPlan(){
   if(!LOCAL)return Promise.resolve();
   return Promise.all([
-    fetch('/local/bookings.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
+    fetch('/local/plan.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
     fh('/api/funds/wedding-honeymoon').catch(function(){return null})
   ]).then(function(v){
-    LD.bookings=v[0];LD.fund=v[1];LD.loaded=true;
-    if(current==='planning'||current==='essentials'||current==='money'){var ap=document.getElementById('app'),y=ap.scrollTop;show(current,false);ap.scrollTop=y}
+    PL.plan=v[0];PL.fund=v[1];PL.loaded=true;
+    if(current==='plan'||current==='essentials'){var ap=document.getElementById('app'),y=ap.scrollTop;show(current,false);ap.scrollTop=y}
   });
 }
-// Charges and deadlines still ahead: booking payments, free-cancel cutoffs and the dated booking windows.
-function comingUp(){
-  var t=todayLocalISO(),out=[];
-  bookings().forEach(function(b){
-    (b.payments||[]).forEach(function(p){if(p.status!=='paid'&&p.date>=t)out.push({date:p.date,label:dShort(p.date),text:p.what,amount:p.amount,warn:p.status==='risk'})});
-    if(b.free_cancel_until&&b.free_cancel_until>=t)out.push({date:b.free_cancel_until,label:dShort(b.free_cancel_until),text:'Last day to cancel '+(b.short||b.id)+' for free',warn:b.status==='check'});
+// Fund charges by transaction id (amounts from the fund's side).
+function fundOut(){var m={};((PL.fund&&PL.fund.money_out)||[]).forEach(function(o){if(o.tx_id)m[o.tx_id]=o});return m}
+function paidOf(it,out){
+  var s=0;(it.tx||[]).forEach(function(id){if(out[id])s+=out[id].amount});
+  (it.payments||[]).forEach(function(p){if(p.tx&&out[p.tx])s+=out[p.tx].amount});
+  return s;
+}
+function nextPay(it){var n=null;(it.payments||[]).forEach(function(p){if(!p.tx&&(!n||p.date<n.date))n=p});return n}
+// The whole picture: money in (received + pledged) against spent, booked-not-charged and still-planned.
+function totals(){
+  var f=PL.fund||{},out=fundOut(),t={received:f.received||0,pledged:f.pledged_open||0,spent:f.spent||0,left:f.left||0,booked:0,planned:0,honeymoon:0};
+  items().forEach(function(it){
+    if(it.counts===false)return;var s=st(it);
+    if(s==='booked')t.booked+=Math.max((it.total||0)-paidOf(it,out),0);
+    else if(s==='todo'||s==='budget')t.planned+=it.est||0;
+    if(it.group!=='Wedding')t.honeymoon+=(s==='paid'||s==='booked')?(it.total||0):(it.est||0);
   });
-  essentials.keyDates.forEach(function(k){if(k.on&&k.on>=t)out.push({date:k.on,label:k.t,text:k.d})});
-  return out.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
+  t.all=t.received+t.pledged;t.free=t.all-t.spent-t.booked-t.planned;t.freeCash=t.received-t.spent-t.booked-t.planned;
+  return t;
 }
-function bookingLine(b){
-  var parts=[],n=nextPayment(b);
-  if(b.conf)parts.push('Confirmation '+b.conf);
-  if(b.status==='paid')parts.push('Paid '+cents(paidOf(b))+(b.paid_with?' on the '+b.paid_with:''));
-  else if(n)parts.push('Next charge '+cents(n.amount)+' by '+dShort(n.date));
-  if(b.status!=='paid'&&b.free_cancel_until)parts.push('free to cancel until '+dShort(b.free_cancel_until));
-  return '<div class="item-sub'+(b.status==='check'?' warn':'')+'">'+E(parts.join(' · '))+(b.status==='check'&&b.cancel?'<br>'+E(b.cancel):'')+'</div>';
-}
-function statusBadge(b){return b.status==='paid'?'<span class="badge ok">&#10003; Paid</span>':b.status==='booked'?'<span class="badge due">Booked · not charged</span>':'<span class="badge warn">Check</span>'}
-function row(l,c,b,act,sub){
-  return '<div class="item"><div class="item-head"><div class="item-l">'+l+'</div><div class="item-c">'+(c||'')+'</div></div>'
-    +((b||act)?'<div class="item-b">'+(b||'')+(act?'<span class="item-act">'+act+'</span>':'')+'</div>':'')+(sub||'')+'</div>';
+function fhRow(ck,l1,l2,amt,extra){
+  return '<div class="li">'+(ck||'')+'<div class="grow"><div class="l1">'+l1+'</div>'+(l2?'<div class="l2">'+l2+'</div>':'')+'</div>'+(amt!=null?'<div class="amt">'+amt+'</div>':'')+(extra||'')+'</div>';
 }
 
-/* the Money tab: the wedding & honeymoon fund, moved here from Finance Hub */
-function moneyHTML(){
-  var h='<header class="hero wrap"><div class="eyebrow">On this Mac only · live from Finance Hub</div><h1 class="title d sm">Money</h1>';
-  var f=LD.fund;
-  if(!LD.loaded)return h+'<div class="dates d">Loading…</div></header>';
-  if(!f)return h+'<div class="dates d">Finance Hub isn’t answering at localhost:4747. Once it’s running, reload this page.</div></header>';
-  var booked=bookings().filter(function(b){return b.status==='booked'&&b.counts!==false}).reduce(function(s,b){return s+toComeOf(b)},0);
-  var free=f.left-booked, pledged=f.pledged_open, all=f.received+pledged, total=Math.max(all,0.01);
-  var spent=Math.max(Math.min(f.spent,f.received),0), bookedIn=Math.min(booked,Math.max(f.left,0)), freeIn=Math.max(free,0);
-  var pct=function(x){return (x/total*100).toFixed(2)+'%'};
-  h+='<div class="money-figure"'+(free<0?' style="color:var(--alert)"':'')+'>'+(free<0?'−':'')+cents(free)+'</div>'
-    +'<div class="money-sub">free to spend · <b>'+cents(f.left)+'</b> left'+(booked?', <b>'+cents(booked)+'</b> of it already booked':'')+' · <b>'+cents(all)+'</b> in all with pledges</div></header>';
+function planHTML(){
+  var h='<div class="fh"><div class="fh-wrap">';
+  if(!PL.loaded)return h+'<h1>Wedding &amp; honeymoon</h1><div class="empty">Loading…</div></div></div>';
+  if(!PL.plan)return h+'<h1>Wedding &amp; honeymoon</h1><div class="empty">private/plan.json is missing or unreadable.</div></div></div>';
+  var f=PL.fund,out=fundOut(),T=totals(),today=todayLocalISO(),away=daysBetween(today,trip.start);
+  h+='<h1>Wedding &amp; honeymoon <span class="sub">trip in '+away+' days</span></h1>';
 
-  h+='<section class="wrap"><div class="barwrap" style="margin-bottom:24px"><div class="bar-head"><div class="bar-lab">Where the fund stands</div><div class="bar-tot">'+cents(all)+'</div></div>'
-    +'<div class="bar" role="img" aria-label="Spent '+cents(f.spent)+', booked '+cents(booked)+', free '+cents(freeIn)+', pledged '+cents(pledged)+'">'
-    +(spent?'<i class="seg-spent" style="width:'+pct(spent)+'"></i>':'')+(bookedIn?'<i class="seg-booked" style="width:'+pct(bookedIn)+'"></i>':'')
-    +(freeIn?'<i class="seg-free" style="width:'+pct(freeIn)+'"></i>':'')+(pledged?'<i class="seg-pledged" style="width:'+pct(pledged)+'"></i>':'')+'</div>'
-    +'<div class="legend">'
-    +'<div class="lg"><i class="seg-spent"></i><span>Spent <em>'+cents(f.spent)+'</em></span></div>'
-    +'<div class="lg"><i class="seg-booked"></i><span>Booked, not charged yet <em>'+cents(booked)+'</em></span></div>'
-    +'<div class="lg"><i class="seg-free"></i><span>Free to spend <em>'+cents(freeIn)+'</em></span></div>'
-    +(pledged?'<div class="lg"><i class="seg-pledged"></i><span>Pledged, not here yet <em>'+cents(pledged)+'</em></span></div>':'')
-    +'</div>';
-  var ho=f.holding;
-  if(ho){
-    var exact=Math.abs(ho.cushion)<0.005;
-    h+=ho.status==='covered'
-      ?'<div class="check ok">&#10003; '+(exact?'What’s left matches your '+E(ho.name)+' cash to the penny':'Backed by your '+E(ho.name)+' cash, with '+cents(ho.cushion)+' extra')+'</div>'
-      :'<div class="check bad">⚠ '+E(ho.name)+' cash is '+cents(-ho.cushion)+' short of what the fund should have. Sort the withdrawals below.</div>';
-    if(ho.needs_review&&ho.needs_review.length){
-      h+='<div class="m-sec" style="border-top:none;padding-top:16px"><div class="lead">Money left '+E(ho.name)+' that isn’t sorted yet</div>'
-        +ho.needs_review.map(function(t){return row(E(t.name)+' → '+E(t.account),cents(t.amount),'<span class="item-when">'+E(dShort(t.date))+'</span>',
-          '<button class="mini-btn" data-draw="'+E(t.tx_id)+'">Spent from the fund</button><button class="mini-btn" data-notfund="'+E(t.tx_id)+'">Not fund money</button>')}).join('')+'</div>';
+  // Burn-down: red is going out, green is still free.
+  if(f){
+    var tot=Math.max(T.all,0.01),pct=function(x){return (Math.max(x,0)/tot*100).toFixed(2)+'%'},cash=T.received/tot*100;
+    var ho=f.holding;
+    h+='<section class="card"><div class="hero-top"><div><div class="sub">Free after everything planned'+info('Money in (received plus pledged), minus what’s spent, what’s booked but not charged, and the estimates for everything still to book.')+'</div>'
+      +'<div class="figure '+(T.free<0?'out':'in')+'">'+(T.free<0?'−':'')+usd(T.free)+'</div></div>'
+      +'<div class="sub" style="text-align:right">of <b class="num" style="color:var(--text)">'+usd(T.all)+'</b> in all</div></div>'
+      +'<div class="tw"><div class="thermo" role="img" aria-label="Spent '+usd(T.spent)+', booked '+usd(T.booked)+', planned '+usd(T.planned)+', free '+usd(Math.max(T.free,0))+'">'
+      +(T.spent?'<i class="s-spent" style="width:'+pct(T.spent)+'"></i>':'')+(T.booked?'<i class="s-booked" style="width:'+pct(T.booked)+'"></i>':'')
+      +(T.planned?'<i class="s-planned" style="width:'+pct(T.planned)+'"></i>':'')+(T.free>0?'<i class="s-free" style="width:'+pct(T.free)+'"></i>':'')+'</div>'
+      +(T.pledged?'<b class="tick" style="left:calc('+cash.toFixed(2)+'% - 1px)"></b><span class="tick-l" style="left:'+cash.toFixed(2)+'%">'+usd0(T.received)+' here · '+usd0(T.pledged)+' pledged</span>':'')+'</div>'
+      +'<div class="key"><span><i class="sw s-spent"></i>Spent <b>'+usd(T.spent)+'</b></span><span><i class="sw s-booked"></i>Booked, not charged <b>'+usd(T.booked)+'</b></span>'
+      +'<span><i class="sw s-planned"></i>Still to book <b>'+usd(T.planned)+'</b></span><span><i class="sw s-free"></i>Free <b>'+usd(Math.max(T.free,0))+'</b></span></div>';
+    if(T.pledged&&T.freeCash<0)h+='<div class="fcheck warn-t">Without the '+usd0(T.pledged)+' pledge, the plan is '+usd(-T.freeCash)+' short.</div>';
+    if(ho){
+      h+=ho.status==='covered'?'<div class="fcheck in">✓ '+usd(T.left)+' left, matching your '+E(ho.name)+' cash'+(Math.abs(ho.cushion)<0.005?' to the penny':' (plus '+usd(ho.cushion)+' of yours)')+'</div>'
+        :'<div class="fcheck out">⚠ '+E(ho.name)+' cash is '+usd(-ho.cushion)+' short of what the fund should have. Sort the withdrawals below.</div>';
+      (ho.needs_review||[]).forEach(function(t){h+=fhRow('',E(t.name)+' → '+E(t.account),E(dShort(t.date)),'<span class="out">−'+usd(t.amount)+'</span>',
+        ' <button class="btn" data-draw="'+E(t.tx_id)+'">Spent from the fund</button><button class="btn" data-notfund="'+E(t.tx_id)+'">Not fund money</button>')});
     }
+    h+='</section>';
+  }else{
+    h+='<section class="card"><div class="empty">Finance Hub isn’t answering at localhost:4747, so the money is missing. Once it’s running, reload.</div></section>';
   }
-  h+='</div>';
 
-  var up=comingUp(), now=essentials.keyDates.filter(function(k){return k.t==='Now'})[0];
-  h+='<div class="m-sec"><h2>Coming up</h2><p class="lead">Charges on the way, the last days to cancel for free, and when to book what.</p>'
-    +(now?row(E(now.d),'','<span class="badge warn">Now</span>'):'')
-    +up.map(function(x){return row(E(x.text),x.amount?cents(x.amount):'','<span class="badge '+(x.warn?'warn':'when')+'">'+E(x.label)+'</span><span class="item-when" style="color:var(--muted)">'+whenFrom(x.date)+'</span>')}).join('')+'</div>';
+  h+='<div class="split">';
+  // Checklist: every item, grouped, with status on the left and money on the right.
+  var groups=PL.plan.groups||[],bookable=items().filter(function(it){return st(it)!=='budget'&&it.counts!==false}),done=bookable.filter(function(it){return st(it)==='paid'||st(it)==='booked'}).length;
+  h+='<section class="card"><h2>Checklist <span class="sub">'+done+' of '+bookable.length+' booked · honeymoon '+usd0(T.honeymoon)+' of '+usd0(PL.plan.honeymoon_budget||0)+'</span></h2>';
+  groups.forEach(function(g){
+    var gi=items().filter(function(it){return it.group===g});if(!gi.length)return;
+    var gb=gi.filter(function(it){return st(it)!=='budget'&&it.counts!==false}),gd=gb.filter(function(it){return st(it)==='paid'||st(it)==='booked'}).length;
+    var gsum=gi.reduce(function(s,it){if(it.counts===false)return s;var x=st(it);return s+((x==='paid'||x==='booked')?(it.total||0):(it.est||0))},0);
+    h+='<div class="grp"><span>'+E(g)+'</span><span>'+(gb.length?gd+'/'+gb.length+' · ':'')+usd0(gsum)+'</span></div>';
+    gi.forEach(function(it){
+      var s=st(it),ck,l2=[],amt;
+      ck=s==='paid'||s==='booked'?'<span class="ck done">✓</span>':s==='check'?'<span class="ck warn">!</span>':s==='budget'?'<span class="ck budget"></span>':'<span class="ck todo"></span>';
+      if(it.for)l2.push(E(dShort(it.for)+(it.to?'–'+dShort(it.to):'')));
+      if(it.conf&&s!=='todo')l2.push('#'+E(it.conf));
+      if(s==='booked'||s==='check'){var n=nextPay(it);if(n)l2.push(usd(n.amount)+' due '+E(dShort(n.date)));if(it.cancel_by)l2.push('free cancel to '+E(dShort(it.cancel_by)))}
+      if(s==='todo'&&it.book_by)l2.push(isNow(it.book_by)?'<span class="warn-t">book now</span>':'book by '+E(dShort(it.book_by)));
+      if(s==='todo'&&VIA_SUB[it.via])l2.push(E(VIA_SUB[it.via]));
+      if(s==='todo'&&it.how)l2.push(E(it.how));
+      if(s==='budget')l2.push('spending money');
+      if(s==='paid')amt='<span class="out">−'+usd(paidOf(it,out)||it.total||0)+'</span>';
+      else if(s==='booked')amt='<span class="out">−'+usd(it.total||0)+'</span><span class="tag out">not charged</span>';
+      else if(s==='check')amt='<span class="muted">'+usd(it.total||0)+'</span><span class="tag warn">not counted</span>';
+      else amt='<span class="muted">'+(it.est?'~'+usd0(it.est):'—')+'</span>';
+      h+=fhRow(ck,E(it.name),l2.join(' · ')+(it.todo&&s!=='paid'?'<div class="warn-t">→ '+E(it.todo)+'</div>':''),amt);
+    });
+  });
+  h+='</section>';
 
-  var bk=bookings();
-  h+='<div class="m-sec"><h2>Bookings</h2><p class="lead">What’s locked in. Booked lines count against the fund before the card is charged.</p>'
-    +(bk.length?bk.map(function(b){return row(E(b.label||b.short),cents(b.total)+(b.counts===false?' <span class="item-est">not counted</span>':''),statusBadge(b),'',bookingLine(b))}).join('')
-      :'<div class="item-sub">'+(LD.bookings?'Nothing booked yet.':'private/bookings.json is missing or unreadable.')+'</div>')+'</div>';
-
-  h+='<div class="m-sec"><h2>Money in</h2><p class="lead">Gifts that arrived, and pledges still to come. When a pledge lands in the bank, hit “It arrived” and pick the deposit.</p>'
-    +(f.money_in.length?f.money_in.map(function(m){
+  // Money: green in, red out (spent, then booked but not charged). From Finance Hub.
+  h+='<div><section class="card"><h2>Money <span class="sub">live from <a href="http://localhost:4747/#transactions" target="_blank" rel="noopener">Finance Hub</a>'+info('Real charges from the bank feeds and Apple Card. Tell Claude what a charge was (or note “wedding” or “honeymoon” on it in Finance Hub) and it lands here.')+'</span></h2>';
+  if(f){
+    var byTx={};items().forEach(function(it){(it.tx||[]).forEach(function(id){byTx[id]=it});(it.payments||[]).forEach(function(p){if(p.tx)byTx[p.tx]=it})});
+    h+='<div class="grp"><span>In</span><span class="in">+'+usd(T.received)+'</span></div>';
+    f.money_in.forEach(function(m){
       var p=m.status==='pledged';
-      return row(E(m.who||m.merchant||'Gift')+(p?' <span class="badge plan">pledged</span>':''),
-        p?'<span style="color:var(--muted)">'+cents(m.amount)+'</span>':'<span class="amt-in">+'+cents(m.amount)+'</span>',
-        '<span class="item-when" style="color:var(--muted)">'+(p?(m.expected_date?'expected '+E(dShort(m.expected_date)):'not received yet'):E(dShort(m.date))+' · '+E(m.account||''))+(m.note?' · '+E(m.note):'')+'</span>',
-        (p?'<button class="mini-btn" data-recv="'+m.entry_id+'">It arrived</button>':'')+'<button class="mini-btn" data-edit="'+m.entry_id+'" data-note="'+E(m.note||'')+'" title="Edit the note">&#9998;</button><button class="mini-btn" data-rm="'+m.entry_id+'" title="Remove from the fund">&times;</button>',
-        p?'<div id="pick-'+m.entry_id+'"></div>':'')}).join(''):'<div class="item-sub">Nothing yet.</div>')+'</div>';
+      h+=fhRow('',E(m.who||m.merchant||'Gift')+(p?'<span class="tag">pledged</span>':''),p?(m.expected_date?'expected '+E(dShort(m.expected_date)):'not here yet'):E(dShort(m.date))+' · '+E(m.account||''),
+        p?'<span class="muted">'+usd(m.amount)+'</span>':'<span class="in">+'+usd(m.amount)+'</span>',p?' <button class="btn" data-recv="'+m.entry_id+'">It arrived</button>':'');
+      if(p)h+='<div id="pick-'+m.entry_id+'"></div>';
+    });
+    var sec={Wedding:[],Honeymoon:[],Overdraft:[],Other:[]};
+    f.money_out.forEach(function(o){var it=byTx[o.tx_id];sec[o.drawn?'Overdraft':it?(it.group==='Wedding'?'Wedding':'Honeymoon'):'Other'].push({o:o,it:it})});
+    [['Wedding','Wedding'],['Honeymoon','Honeymoon'],['Overdraft','Overdraft pulls from the fund'],['Other','Not on the checklist yet']].forEach(function(s){
+      var rows=sec[s[0]];if(!rows.length)return;
+      h+='<div class="grp"><span>'+s[1]+'</span><span class="out">−'+usd(rows.reduce(function(a,r){return a+r.o.amount},0))+'</span></div>';
+      rows.forEach(function(r){h+=fhRow('',E(r.it?r.it.name:r.o.drawn?'Overdraft pull':(r.o.who||r.o.merchant||r.o.name)),E(dShort(r.o.date))+' · '+(r.o.drawn?'into ':'')+E(r.o.account||'')+(r.it&&(r.o.who||r.o.merchant)?' · '+E(r.o.who||r.o.merchant):''),'<span class="out">−'+usd(r.o.amount)+'</span>')});
+    });
+    var bk=items().filter(function(it){return st(it)==='booked'&&it.counts!==false});
+    if(bk.length){
+      h+='<div class="grp"><span>Booked, not charged yet</span><span class="out">−'+usd(T.booked)+'</span></div>';
+      bk.forEach(function(it){var left=(it.payments||[]).filter(function(p){return !p.tx});
+        h+=fhRow('',E(it.short||it.name),left.map(function(p){return usd(p.amount)+' '+E(dShort(p.date))}).join(' · '),'<span class="out">−'+usd(Math.max((it.total||0)-paidOf(it,out),0))+'</span>')});
+    }
+  }else h+='<div class="empty">Waiting for Finance Hub.</div>';
+  h+='</section>';
 
-  h+='<div class="m-sec"><h2>Spent from it</h2>'
-    +(f.by_category.length?f.by_category.map(function(c){return row(E(c.category),'−'+cents(c.total))}).join(''):'<div class="item-sub">Nothing yet.</div>')+'</div>';
-
-  h+='<div class="m-sec"><h2>Every charge</h2><p class="lead">Real charges from the bank feeds and Apple Card. Tell Claude what a charge was, or leave a note with “wedding” or “honeymoon” on it in <a href="http://localhost:4747/#transactions" target="_blank" rel="noopener">Finance Hub</a>, and it lands here.</p>'
-    +(f.money_out.length?f.money_out.map(function(o){return row(E(o.who||o.merchant||o.name),'−'+cents(o.amount),
-        '<span class="item-when" style="color:var(--muted)">'+E(dShort(o.date))+' · '+E(o.category||'')+' · '+E(o.account||'')+'</span>',
-        o.tx_id?'<button class="mini-btn" data-untag="'+E(o.tx_id)+'" title="Take it out of the fund">&#9829;</button>':'')}).join(''):'<div class="item-sub">Nothing spent yet.</div>')
-    +'</div><footer>Only this Mac sees this tab. The numbers live in Finance Hub; bookings live in private/bookings.json next to this page.</footer></section>';
-  return h;
+  // Coming up: to-dos, what to book by when, charges on the way, last days to cancel free.
+  var rows=[],batch={};
+  items().forEach(function(it){
+    var s=st(it),name=it.short||it.name;
+    if(it.todo&&s!=='paid')rows.push({d:isNow(it.todo_by||'now')?'now':it.todo_by,t:it.todo,warn:true});
+    if(s==='todo'&&it.book_by){var d=isNow(it.book_by)?'now':it.book_by,k=d+'|'+(it.via||'');(batch[k]=batch[k]||{d:d,via:it.via,n:[]}).n.push(name)}
+    if(s==='booked'||s==='check'){
+      (it.payments||[]).forEach(function(p){if(!p.tx&&p.date>=today)rows.push({d:p.date,t:name+': '+p.what,amt:p.amount,warn:s==='check'})});
+      if(it.cancel_by&&it.cancel_by>=today)rows.push({d:it.cancel_by,t:'Last day to cancel '+name+' free',warn:s==='check'});
+    }
+  });
+  Object.keys(batch).forEach(function(k){var b=batch[k];rows.push({d:b.d,t:(VIA[b.via]||'Book')+': '+b.n.join(', ')})});
+  rows.sort(function(a,b){var x=a.d==='now'?'0':a.d,y=b.d==='now'?'0':b.d;return x<y?-1:x>y?1:(a.warn?-1:0)});
+  h+='<section class="card wrap-rows"><h2>Coming up</h2>'
+    +rows.map(function(r){return fhRow('<span class="when'+(r.d==='now'||r.warn?' warn-t':'')+'">'+(r.d==='now'?'Now':E(dShort(r.d)))+'</span>',E(r.t),r.d==='now'?'':daysBetween(today,r.d)+' days',r.amt?'<span class="out">−'+usd(r.amt)+'</span>':'')}).join('')
+    +'</section></div></div>';
+  return h+'</div></div>';
 }
-function wireMoney(){
+function wirePlan(){
   var app=document.getElementById('app'),F='/api/funds/wedding-honeymoon';
   function on(sel,fn){app.querySelectorAll(sel).forEach(function(b){b.addEventListener('click',function(){fn(b)})})}
-  function done(p){p.then(loadLocal).catch(function(e){alert(e.message)})}
+  function done(p){p.then(loadPlan).catch(function(e){alert(e.message)})}
   on('[data-draw]',function(b){var note=prompt('What was it for? (optional)','');if(note===null)return;done(fh(F+'/transactions',{method:'POST',body:{tx_id:b.dataset.draw,as:'out',note:note||'Taken out of the fund'}}))});
   on('[data-notfund]',function(b){done(fh(F+'/ignore',{method:'POST',body:{tx_id:b.dataset.notfund}}))});
-  on('[data-rm]',function(b){if(!confirm('Remove this from the fund? The transaction itself stays in Finance Hub.'))return;done(fh('/api/fund-entries/'+b.dataset.rm,{method:'DELETE'}))});
-  on('[data-edit]',function(b){var note=prompt('Note:',b.dataset.note||'');if(note===null)return;done(fh('/api/fund-entries/'+b.dataset.edit,{method:'PATCH',body:{note:note}}))});
-  on('[data-untag]',function(b){if(!confirm('Take this charge out of the fund? It stays in Finance Hub as ordinary spending.'))return;done(fh('/api/fund-transactions/'+encodeURIComponent(b.dataset.untag),{method:'DELETE'}))});
   on('[data-recv]',function(b){
     var box=document.getElementById('pick-'+b.dataset.recv);if(!box)return;
     if(box.innerHTML){box.innerHTML='';return}
-    box.innerHTML='<div class="pick"><div class="empty">Looking for recent deposits…</div></div>';
+    box.innerHTML='<div class="pick"><div class="empty" style="padding:7px 10px">Looking for recent deposits…</div></div>';
     fh('/api/transactions?dir=&limit=40&q=').then(function(r){
       var dep=(r.rows||[]).filter(function(t){return t.amount<0&&(t.account_type==='depository'||t.account_type==='investment')&&!t.fund_id}).slice(0,15);
-      box.innerHTML='<div class="pick">'+(dep.length?dep.map(function(t,i){return '<button data-pick="'+i+'"><span>'+E(dShort(t.date))+' · '+E(t.merchant||t.name)+' · '+E(t.account||'')+'</span><span class="amt-in">+'+cents(-t.amount)+'</span></button>'}).join(''):'<div class="empty">No recent deposits. Once it lands in the bank, try again.</div>')+'</div>';
+      box.innerHTML='<div class="pick">'+(dep.length?dep.map(function(t,i){return '<button data-pick="'+i+'"><span>'+E(dShort(t.date))+' · '+E(t.merchant||t.name)+' · '+E(t.account||'')+'</span><span class="in">+'+usd(-t.amount)+'</span></button>'}).join(''):'<div class="empty" style="padding:7px 10px">No recent deposits. Once it lands, try again.</div>')+'</div>';
       box.querySelectorAll('[data-pick]').forEach(function(p){p.addEventListener('click',function(){done(fh('/api/fund-entries/'+b.dataset.recv+'/received',{method:'POST',body:{tx_id:dep[+p.dataset.pick].id}}))})});
-    }).catch(function(e){box.innerHTML='<div class="pick"><div class="empty">'+E(e.message)+'</div></div>'});
+    }).catch(function(e){box.innerHTML='<div class="pick"><div class="empty" style="padding:7px 10px">'+E(e.message)+'</div></div>'});
   });
-}
-
-/* budget (the Planning tab). On this Mac, booked lines show the real total, status and next charge. */
-function itemAmount(it){var b=bookingFor(it.id);return b&&counts(b)?b.total:it.cost}
-function itemBooked(it){var b=bookingFor(it.id);return b?counts(b):!!it.booked}
-function catAmount(c){return c.items.reduce(function(s,it){return s+itemAmount(it)},0)}
-function planTotals(){
-  var t={plan:0,committed:0,paid:0};
-  budgetData.categories.forEach(function(c){c.items.forEach(function(it){var a=itemAmount(it),b=bookingFor(it.id);t.plan+=a;if(itemBooked(it)){t.committed+=a;if(b)t.paid+=paidOf(b)}})});
-  t.float=trip.budget-t.plan;return t;
-}
-
-function kpi(label,val,sub,color,danger){
-  return '<div class="kpi"><div class="kpi-v d" style="color:'+(danger?'var(--alert)':'var(--ink)')+'">'+val+'</div>'
-    +'<div class="kpi-s" style="color:'+color+'">'+E(sub)+'</div>'
-    +'<div class="kpi-l">'+E(label)+'</div></div>';
-}
-function budgetHTML(){
-  var T=planTotals(),pct=(T.plan/trip.budget*100).toFixed(1),bpct=T.float/trip.budget*100;
-  var tight=bpct<5,healthy=bpct>=8,toCome=T.committed-T.paid;
-  var h='<header class="hero wrap"><div class="eyebrow">Estimated spend and tracking</div>'
-   +'<h1 class="title d sm">Planning</h1>'
-   +'<div class="dates d">Planned lines, then committed as you book</div></header>'
-   +'<section class="wrap"><div class="kpis">'
-   +kpi('Total Budget',formatCurrency(trip.budget),'The ceiling','var(--muted)')
-   +kpi('Planned',formatCurrency(T.plan),pct+'% of budget','var(--muted)')
-   +kpi('Committed',formatCurrency(T.committed),T.committed?(LD.bookings?'Paid '+formatCurrency(T.paid)+' · '+formatCurrency(toCome)+' to come':'Booked so far'):'Nothing booked yet',T.committed?'var(--ok)':'var(--muted)')
-   +kpi('Float',formatCurrency(T.float),tight?'Running tight':(healthy?'Comfortable':'OK'),healthy?'var(--ok)':'var(--muted)',tight)
-   +'</div></section>';
-
-  h+='<section class="wrap"><div class="barwrap"><div class="bar-head"><div class="bar-lab">Where the money goes</div>'
-    +'<div class="bar-tot">'+formatCurrency(T.plan)+' / '+formatCurrency(trip.budget)+'</div></div><div class="bar">';
-  budgetData.categories.forEach(function(c){
-    h+='<div style="width:'+(catAmount(c)/trip.budget*100)+'%;background:'+c.accent+'" title="'+E(c.name)+'"></div>';
-  });
-  h+='</div><div class="legend">';
-  budgetData.categories.forEach(function(c){
-    h+='<div class="lg"><i style="background:'+c.accent+'"></i><span>'+E(c.name)+' <em>'+(catAmount(c)/trip.budget*100).toFixed(0)+'%</em></span></div>';
-  });
-  h+='<div class="lg"><i style="background:var(--line)"></i><span>Float <em>'+bpct.toFixed(0)+'%</em></span></div>';
-  h+='</div></div>';
-
-  h+='<div class="callout" style="background:'+(healthy?'var(--ok-tint)':'var(--tint)')+';border-color:'+(healthy?'var(--ok)':'var(--line)')+'">'
-    +'<div class="callout-l" style="color:'+(healthy?'var(--ok)':'var(--muted)')+'">How to read this</div><p>Planned is every line on this page at realistic prices, with real totals for what is booked, including $3,000 of upgrade bids that only get charged if they clear. Float is what is left under the ceiling: '
-    +formatCurrency(T.float)+', about '+bpct.toFixed(0)+' percent, which covers exchange rates and the things nobody plans. If the bids lose, that money returns to float. If you want more room, the cabana at Sundays and the private cinema are the lines to trim; the insurance is not.</p></div>';
-
-  h+='<div class="eyebrow">Itemized, what to book, when</div>'
-    +'<h2 class="cat-n" style="font-size:30px;margin-bottom:6px">The breakdown</h2>'
-    +'<div style="font-size:14px;color:var(--muted);font-style:italic;margin-bottom:32px">Every category, every line. Cost on the right, timing below. Booked lines carry their real total.</div>';
-  budgetData.categories.forEach(function(c){
-    var ca=catAmount(c);
-    h+='<div class="cat"><div class="cat-head"><h3 class="cat-n" style="color:'+c.accent+'">'+E(c.name)+'</h3>'
-      +'<div class="cat-v">'+formatCurrency(ca)+'</div></div>'
-      +'<div class="cat-pct">'+(ca/trip.budget*100).toFixed(1)+'% of budget</div>';
-    c.items.forEach(function(it){
-      var b=bookingFor(it.id),amt=itemAmount(it),booked=itemBooked(it);
-      h+='<div class="item"><div class="item-head"><div class="item-l">'+E(it.label)+'</div>'
-        +'<div class="item-c">'+(b&&Math.round(amt)!==Math.round(it.cost)?'<span class="item-est">est. '+formatCurrency(it.cost)+'</span>':'')+formatCurrency(amt)+'</div></div>'
-        +'<div class="item-b">'+(b?statusBadge(b):(it.booked?'<span class="badge ok">&#10003; Booked</span>':'<span class="badge plan">Planned</span>'))
-        +(it.bookBy?'<span class="item-when" style="color:'+(booked?'var(--ok)':c.accent)+'">'+E(it.bookBy)+'</span>':'')+'</div>'
-        +(b?bookingLine(b):'')+'</div>';
-    });
-    bookings().filter(function(b){return b.category===c.name&&!c.items.some(function(it){return it.id===b.id})}).forEach(function(b){
-      h+=row(E(b.label||b.short),formatCurrency(b.total)+(b.counts===false?' <span class="item-est">not counted</span>':''),statusBadge(b),'',bookingLine(b));
-    });
-    if(c.notes)h+='<div class="notes" style="background:'+c.tint+';color:'+c.accent+'">'+E(c.notes)+'</div>';
-    h+='</div>';
-  });
-  h+='<footer>All figures are estimates at September 2026 prices for two people, except booked lines, which carry their real totals. Hotel rates move; flight prices firm up 60 to 90 days out. Re check after each booking and update the lines. Open this tab any time with ?planning on the end of the address.</footer></section>';
-  return h;
 }
 
 /* tabs and routing */
 var TABS=[{id:'itinerary',label:'Itinerary'},{id:'essentials',label:'Essentials'}];
-var planningOn=LOCAL||/budget|planning/i.test(location.search)||/^#(budget|planning)$/.test(location.hash);
-if(planningOn)TABS.push({id:'planning',label:'Planning'});
-if(LOCAL)TABS.push({id:'money',label:'Money'});
+if(LOCAL)TABS.push({id:'plan',label:'Plan'});
 (function buildTabs(){
   var tl=document.getElementById('tablist');
   tl.innerHTML=TABS.map(function(t){return '<button class="tab" role="tab" id="tab-'+t.id+'" aria-selected="false" aria-controls="app" data-tab="'+t.id+'">'+t.label+'</button>'}).join('');
@@ -1403,17 +1267,17 @@ if(LOCAL)TABS.push({id:'money',label:'Money'});
 })();
 var current=null;
 function show(tab,fromClick){
-  if(tab==='budget')tab='planning';
+  if(tab==='budget'||tab==='planning'||tab==='money')tab='plan';
   if(!TABS.some(function(t){return t.id===tab}))tab='itinerary';
   current=tab;
-  document.getElementById('app').innerHTML=tab==='planning'?budgetHTML():tab==='money'?moneyHTML():(tab==='essentials'?essentialsHTML():itineraryHTML());
+  document.getElementById('app').innerHTML=tab==='plan'?planHTML():(tab==='essentials'?essentialsHTML():itineraryHTML());
   document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===tab?'true':'false')});
   if(location.hash!=='#'+tab)history.replaceState(null,'',location.pathname+location.search+'#'+tab);
   var strip=document.getElementById('strip'); strip.hidden=tab!=='itinerary';
   document.getElementById('tabline').style.background=tab==='itinerary'?'var(--line-2)':'var(--ink)';
   if(fromClick){var ap=document.getElementById('app');ap.style.scrollBehavior='auto';ap.scrollTop=0;ap.style.scrollBehavior='';}
   if(tab==='itinerary'){buildStrip();markNow();fetchWeather();if(!fromClick)scrollToToday();onScroll();}
-  if(tab==='money')wireMoney();
+  if(tab==='plan')wirePlan();
   if(tab==='essentials'){var b=document.getElementById('ics-btn');if(b)b.addEventListener('click',downloadICS);fetchWeather();}
 }
 window.addEventListener('hashchange',function(){var t=(location.hash||'#itinerary').slice(1);if(t!==current)show(t,true)});
@@ -1533,7 +1397,7 @@ function downloadICS(){
 })();
 
 show((location.hash||'#itinerary').slice(1),false);
-loadLocal();
+loadPlan();
 </script>
 <script>
 // Auto refresh: reload when a newer index.html has been pushed. Checks on
