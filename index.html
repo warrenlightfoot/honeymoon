@@ -1217,7 +1217,8 @@ function planHTML(){
     });
   }
   (PL.plan.groups||[]).forEach(function(g){
-    var gi=items().filter(function(it){return it.group===g&&it.counts!==false}).sort(function(a,b){return amountOf(b)-amountOf(a)});
+    var sortAmt=function(it){return amountOf(it)||it.est||0}; // a free reservation sorts by what the night will cost
+    var gi=items().filter(function(it){return it.group===g&&it.counts!==false}).sort(function(a,b){return sortAmt(b)-sortAmt(a)});
     if(!gi.length)return;
     var gb=gi.filter(function(it){return st(it)!=='budget'}),gd=gb.filter(function(it){return st(it)==='paid'||st(it)==='booked'}).length;
     var gsum=gi.reduce(function(s,it){var x=st(it);return s+((x==='paid'||x==='booked')?amountOf(it):0)},0);
@@ -1226,6 +1227,7 @@ function planHTML(){
       var s=st(it),l2=[],amt,pend=s==='paid'&&paidOf(it,out)<(it.total||0)-0.005;
       var ck=s==='paid'?'<span class="ck done" title="Paid">✓</span>':s==='booked'?'<span class="ck booked" title="Booked, not paid yet">✓</span>':s==='requested'?'<span class="ck req" title="Asked, waiting to hear back"></span>':s==='budget'?'<span class="ck budget"></span>':'<span class="ck todo"></span>';
       if(it.for)l2.push(E(dShort(it.for)+(it.to?'–'+dShort(it.to):'')));
+      if(it.meal){var m=it.meal;l2.push(E(m.label)+' ~'+usd0(m.lo)+'–'+usd0(m.hi)+(m.note?', '+E(m.note):'')+(m.math?info(m.math):''))} // rough food & drink for the outing, never counted
       if(s==='paid')l2.push(pend?'charged '+(it.charged_on?E(dShort(it.charged_on)):'')+' · not in Finance Hub yet':E(paidWhere(it)));
       if(it.conf&&(s==='paid'||s==='booked'))l2.push('#'+E(it.conf));
       if(s==='booked'){var n=nextPay(it);if(n)l2.push(usd(n.amount)+' due '+E(dShort(n.date)));if(it.cancel_by)l2.push('free cancel to '+E(dShort(it.cancel_by)))}
@@ -1233,9 +1235,9 @@ function planHTML(){
       if(s==='todo'&&VIA_SUB[it.via])l2.push(E(VIA_SUB[it.via]));
       if(s==='todo'&&it.how)l2.push(E(it.how));
       if(it.url&&s!=='paid')l2.push('<a href="'+E(it.url)+'" target="_blank" rel="noopener">official site</a>');
-      if(s==='budget')l2.push('spending money');
+      if(s==='budget'&&!it.meal)l2.push('spending money'+(it.how?' · '+E(it.how):''));
       if(s==='paid')amt='<span class="out">−'+usd(amountOf(it))+'</span>';
-      else if(s==='booked')amt=amountOf(it)?'<span class="out">−'+usd(amountOf(it))+'</span><span class="tag out">Booked</span>':'<span class="tag">Reserved</span>';
+      else if(s==='booked')amt=amountOf(it)?'<span class="out">−'+usd(amountOf(it))+'</span><span class="tag out">Booked</span>':(it.est?'<span class="muted">~'+usd0(it.est)+'</span>':'')+'<span class="tag">Reserved</span>';
       else amt='<span class="muted">'+(it.est?'~'+usd0(it.est):'—')+'</span>';
       var chip=chipFor(it);if(chip)amt='<span class="chip '+chip.c+'">'+E(chip.t)+'</span>'+amt;
       h+=fhRow(ck,E(it.name),l2.join(' · ')+(it.todo&&s!=='paid'?'<div class="warn-t">→ '+E(it.todo)+'</div>':''),amt);

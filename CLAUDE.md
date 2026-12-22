@@ -11,7 +11,8 @@ Personal project: never touch work locations or accounts from here (see ~/Person
   and honeymoon). Per item: `status` (todo / booked = not charged yet / paid / check / budget), `est`, `total` once
   booked, `conf`, `payments` (with dates; a payment with `tx` is paid), `cancel_by`, `book_by` ("now" or a date),
   `via` (resort / hotel / online / email / qatar / direct / buy, which groups the Coming up list), `todo` (an action
-  that isn't a purchase), `tx` (Finance Hub transaction ids that paid it), `counts:false` to keep it out of totals.
+  that isn't a purchase), `tx` (Finance Hub transaction ids that paid it), `counts:false` to keep it out of totals,
+  `meal` (`{lo, hi, label, math, note}`: rough food and drink for that outing, for two).
 - `private/bookings.md` (local only): the details behind each booking (flights, seats, what the hotels asked for).
 - The fund itself (gifts, pledges, real charges from Plaid and Apple Card) lives in Finance Hub (`../finance-hub`).
 
@@ -42,6 +43,13 @@ Personal project: never touch work locations or accounts from here (see ~/Person
   once it arrives. Card charges not yet in Finance Hub (a paid item whose `tx` is not linked yet) count as spent.
   Under it, one line reconciles the brokerage cash: cash = free + booked + charged-to-card-not-yet-moved.
 - **Estimates never count** (Warren, 2026-12-21): `est` on items not booked yet shows as a grey "~$580" only.
+- **Meal estimates** (Warren, 2026-12-21): every meal or outing with a named place carries a `meal` range from
+  recent menus, shown as "dinner ~$lo–hi ⓘ" (the ⓘ holds the math); `est` = the midpoint, so rows sort by it. Free
+  reservations show "~$X Reserved". Named places with nothing to book are status `budget` rows. Warren's
+  ordering formula is `meal_formula` in `private/plan.json`; add local service and tax (Bali "++" 21%, Thailand
+  10% + 7% VAT, street food none). Tasting menus: set price × 2 plus drinks. Bars: drinks only, scaled to the
+  itinerary. "Other meals and drinks" covers meals without a named place. Use the card rates (THB ~34, IDR
+  ~18,400 per USD). Replace a guess with the real price when a venue confirms it.
 - **One ledger, "Checklist and money"** (left): Money in (received, and pledges with green stripes + "It arrived"),
   then each group sorted by price, highest first, then "Taken out of the fund" (overdraft pulls, collapsed; any fund
   charge not matched to an item). Icons: filled green ✓ paid · outlined green ✓ booked · amber half-circle asked and
