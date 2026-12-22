@@ -347,6 +347,7 @@ footer{border-top:1px solid var(--line-2);padding:24px 0 64px;font-size:12.5px;c
 .fh .ck.todo{box-shadow:inset 0 0 0 1.5px var(--ghost)}
 .fh .ck.warn{background:var(--warn-bg);color:var(--warn-text)}
 .fh .ck.budget{box-shadow:inset 0 0 0 1.5px var(--border)}
+.fh .ck.req{box-shadow:inset 0 0 0 1.5px var(--warn-text);background:linear-gradient(90deg,var(--warn-bg) 50%,transparent 50%)}
 .fh .btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:9px;padding:3px 9px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
 .fh .btn:hover{background:var(--surface-2)}
 .fh .figure{font-size:40px;font-weight:750;letter-spacing:-.025em;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -1171,8 +1172,8 @@ function planHTML(){
 
   h+='<div class="split">';
   // Checklist: every item, grouped, with status on the left and money on the right.
-  var groups=PL.plan.groups||[],bookable=items().filter(function(it){return st(it)!=='budget'&&it.counts!==false}),done=bookable.filter(function(it){return st(it)==='paid'||st(it)==='booked'}).length;
-  h+='<section class="card"><h2>Checklist <span class="sub">'+done+' of '+bookable.length+' booked · about '+usd0(T.planned)+' more to book (estimates, not counted)</span></h2>';
+  var groups=PL.plan.groups||[],bookable=items().filter(function(it){return st(it)!=='budget'&&it.counts!==false}),done=bookable.filter(function(it){return st(it)==='paid'||st(it)==='booked'}).length,asked=bookable.filter(function(it){return st(it)==='requested'}).length;
+  h+='<section class="card"><h2>Checklist <span class="sub">'+done+' of '+bookable.length+' booked'+(asked?' · '+asked+' waiting to hear back':'')+' · about '+usd0(T.planned)+' more to book (estimates, not counted)</span></h2>';
   groups.forEach(function(g){
     var gi=items().filter(function(it){return it.group===g});if(!gi.length)return;
     var gb=gi.filter(function(it){return st(it)!=='budget'&&it.counts!==false}),gd=gb.filter(function(it){return st(it)==='paid'||st(it)==='booked'}).length;
@@ -1180,10 +1181,11 @@ function planHTML(){
     h+='<div class="grp"><span>'+E(g)+'</span><span>'+(gb.length?gd+'/'+gb.length:'')+(gsum?(gb.length?' · ':'')+usd0(gsum):'')+'</span></div>';
     gi.forEach(function(it){
       var s=st(it),ck,l2=[],amt;
-      ck=s==='paid'||s==='booked'?'<span class="ck done">✓</span>':s==='check'?'<span class="ck warn">!</span>':s==='budget'?'<span class="ck budget"></span>':'<span class="ck todo"></span>';
+      ck=s==='paid'||s==='booked'?'<span class="ck done">✓</span>':s==='check'?'<span class="ck warn">!</span>':s==='budget'?'<span class="ck budget"></span>':s==='requested'?'<span class="ck req" title="Asked, waiting to hear back"></span>':'<span class="ck todo"></span>';
       if(it.for)l2.push(E(dShort(it.for)+(it.to?'–'+dShort(it.to):'')));
       if(it.conf&&s!=='todo')l2.push('#'+E(it.conf));
       if(s==='booked'||s==='check'){var n=nextPay(it);if(n)l2.push(usd(n.amount)+' due '+E(dShort(n.date)));if(it.cancel_by)l2.push('free cancel to '+E(dShort(it.cancel_by)))}
+      if(s==='requested')l2.push('<span class="warn-t">asked '+(it.requested_on?E(dShort(it.requested_on)):'')+(it.requested_from?' · waiting on '+E(it.requested_from):'')+'</span>');
       if(s==='todo'&&it.book_by)l2.push(isNow(it.book_by)?'<span class="warn-t">book now</span>':'book by '+E(dShort(it.book_by)));
       if(s==='todo'&&VIA_SUB[it.via])l2.push(E(VIA_SUB[it.via]));
       if(s==='todo'&&it.how)l2.push(E(it.how));
@@ -1228,20 +1230,22 @@ function planHTML(){
   h+='</section>';
 
   // Coming up: to-dos, what to book by when, charges on the way, last days to cancel free.
-  var rows=[],batch={};
+  var rows=[],batch={},waiting={};
   items().forEach(function(it){
     var s=st(it),name=it.short||it.name;
     if(it.todo&&s!=='paid')rows.push({d:isNow(it.todo_by||'now')?'now':it.todo_by,t:it.todo,warn:true});
+    if(s==='requested'){var w=it.requested_from||'';(waiting[w]=waiting[w]||{on:it.requested_on,n:[]}).n.push(name)}
     if(s==='todo'&&it.book_by){var d=isNow(it.book_by)?'now':it.book_by,k=d+'|'+(it.via||'');(batch[k]=batch[k]||{d:d,via:it.via,n:[]}).n.push(name)}
     if(s==='booked'||s==='check'){
       (it.payments||[]).forEach(function(p){if(!p.tx&&p.date>=today)rows.push({d:p.date,t:name+': '+p.what,amt:p.amount,warn:s==='check'})});
       if(it.cancel_by&&it.cancel_by>=today)rows.push({d:it.cancel_by,t:'Last day to cancel '+name+' free',warn:s==='check'});
     }
   });
+  Object.keys(waiting).forEach(function(k){var w=waiting[k];rows.push({d:'wait',on:w.on,t:'Waiting on '+(k||'a reply')+': '+w.n.join(', ')})});
   Object.keys(batch).forEach(function(k){var b=batch[k];rows.push({d:b.d,t:(VIA[b.via]||'Book')+': '+b.n.join(', ')})});
-  rows.sort(function(a,b){var x=a.d==='now'?'0':a.d,y=b.d==='now'?'0':b.d;return x<y?-1:x>y?1:(a.warn?-1:0)});
+  rows.sort(function(a,b){var x=a.d==='now'?'0':a.d==='wait'?'1':a.d,y=b.d==='now'?'0':b.d==='wait'?'1':b.d;return x<y?-1:x>y?1:(a.warn?-1:0)});
   h+='<section class="card wrap-rows"><h2>Coming up</h2>'
-    +rows.map(function(r){return fhRow('<span class="when'+(r.d==='now'||r.warn?' warn-t':'')+'">'+(r.d==='now'?'Now':E(dShort(r.d)))+'</span>',E(r.t),r.d==='now'?'':daysBetween(today,r.d)+' days',r.amt?'<span class="out">−'+usd(r.amt)+'</span>':'')}).join('')
+    +rows.map(function(r){return fhRow('<span class="when'+(r.d==='now'||r.warn?' warn-t':'')+'">'+(r.d==='now'?'Now':r.d==='wait'?'Waiting':E(dShort(r.d)))+'</span>',E(r.t),r.d==='now'?'':r.d==='wait'?(r.on?'asked '+E(dShort(r.on)):''):daysBetween(today,r.d)+' days',r.amt?'<span class="out">−'+usd(r.amt)+'</span>':'')}).join('')
     +'</section></div></div>';
   return h+'</div></div>';
 }
