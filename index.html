@@ -373,6 +373,9 @@ footer{border-top:1px solid var(--line-2);padding:24px 0 64px;font-size:12.5px;c
 .fh .pick button:first-child{border-top:0}
 .fh .pick button:hover{background:var(--surface-2)}
 .fh .wrap-rows .l1{white-space:normal}
+.fh .od-row{cursor:pointer}
+.fh .od-list{padding:0 0 6px 28px;font-size:12.5px;color:var(--muted)}
+.fh .od-line{display:flex;justify-content:space-between;padding:2px 0;font-variant-numeric:tabular-nums}
 .fh .empty{color:var(--muted);padding:8px 0;font-size:13.5px}
 </style>
 </head>
@@ -1194,30 +1197,31 @@ function planHTML(){
   });
   h+='</section>';
 
-  // Money: green in, red out (spent, then booked but not charged). From Finance Hub.
-  h+='<div><section class="card"><h2>Money <span class="sub">live from <a href="http://localhost:4747/#transactions" target="_blank" rel="noopener">Finance Hub</a>'+info('Real charges from the bank feeds and Apple Card. Tell Claude what a charge was (or note “wedding” or “honeymoon” on it in Finance Hub) and it lands here.')+'</span></h2>';
+  // Money: one row per thing. Green in, red out; booked but not charged is red with a tag. Totals live in the bar above.
+  h+='<div><section class="card"><h2>Money'+info('Live from Finance Hub: real charges from the bank feeds and Apple Card. Tell Claude what a charge was (or note “wedding” or “honeymoon” on it in Finance Hub) and it lands here.')+'</h2>';
   if(f){
     var byTx={};items().forEach(function(it){(it.tx||[]).forEach(function(id){byTx[id]=it});(it.payments||[]).forEach(function(p){if(p.tx)byTx[p.tx]=it})});
-    h+='<div class="grp"><span>In</span><span class="in">+'+usd(T.received)+'</span></div>';
     f.money_in.forEach(function(m){
       var p=m.status==='pledged';
-      h+=fhRow('',E(m.who||m.merchant||'Gift')+(p?'<span class="tag">pledged</span>':''),p?(m.expected_date?'expected '+E(dShort(m.expected_date)):'not here yet'):E(dShort(m.date))+' · '+E(m.account||''),
+      h+=fhRow('',E(m.who||m.merchant||'Gift')+(p?'<span class="tag">pledged</span>':''),p?'':E(dShort(m.date)),
         p?'<span class="muted">'+usd(m.amount)+'</span>':'<span class="in">+'+usd(m.amount)+'</span>',p?' <button class="btn" data-recv="'+m.entry_id+'">It arrived</button>':'');
       if(p)h+='<div id="pick-'+m.entry_id+'"></div>';
     });
-    var sec={Wedding:[],Honeymoon:[],Overdraft:[],Other:[]};
-    f.money_out.forEach(function(o){var it=byTx[o.tx_id];sec[o.drawn?'Overdraft':it?(it.group==='Wedding'?'Wedding':'Honeymoon'):'Other'].push({o:o,it:it})});
-    [['Wedding','Wedding'],['Honeymoon','Honeymoon'],['Overdraft','Overdraft pulls from the fund'],['Other','Not on the checklist yet']].forEach(function(s){
-      var rows=sec[s[0]];if(!rows.length)return;
-      h+='<div class="grp"><span>'+s[1]+'</span><span class="out">−'+usd(rows.reduce(function(a,r){return a+r.o.amount},0))+'</span></div>';
-      rows.forEach(function(r){h+=fhRow('',E(r.it?r.it.name:r.o.drawn?'Overdraft pull':(r.o.who||r.o.merchant||r.o.name)),E(dShort(r.o.date))+' · '+(r.o.drawn?'into ':'')+E(r.o.account||'')+(r.it&&(r.o.who||r.o.merchant)?' · '+E(r.o.who||r.o.merchant):''),'<span class="out">−'+usd(r.o.amount)+'</span>')});
+    var od=[];
+    f.money_out.forEach(function(o){
+      if(o.drawn){od.push(o);return}
+      var it=byTx[o.tx_id];
+      h+=fhRow('',E(it?it.name:(o.who||o.merchant||o.name))+(it?'':'<span class="tag warn">not on the checklist</span>'),E(dShort(o.date))+' · '+E(o.account||''),'<span class="out">−'+usd(o.amount)+'</span>');
     });
-    var bk=items().filter(function(it){return st(it)==='booked'&&it.counts!==false});
-    if(bk.length){
-      h+='<div class="grp"><span>Booked, not charged yet</span><span class="out">−'+usd(T.booked)+'</span></div>';
-      bk.forEach(function(it){var left=(it.payments||[]).filter(function(p){return !p.tx});
-        h+=fhRow('',E(it.short||it.name),left.map(function(p){return usd(p.amount)+' '+E(dShort(p.date))}).join(' · '),'<span class="out">−'+usd(Math.max((it.total||0)-paidOf(it,out),0))+'</span>')});
+    if(od.length){
+      var odSum=od.reduce(function(a,o){return a+o.amount},0),dd=od.map(function(o){return o.date}).sort();
+      h+='<div class="li od-row" role="button" tabindex="0" aria-expanded="false"><div class="grow"><div class="l1">Overdraft pulls<span class="tag">'+od.length+'</span></div><div class="l2">'+E(dShort(dd[0]))+' – '+E(dShort(dd[dd.length-1]))+' · click to see each</div></div><div class="amt"><span class="out">−'+usd(odSum)+'</span></div></div>'
+        +'<div class="od-list" hidden>'+od.map(function(o){return '<div class="od-line"><span>'+E(dShort(o.date))+'</span><span class="out">−'+usd(o.amount)+'</span></div>'}).join('')+'</div>';
     }
+    items().filter(function(it){return st(it)==='booked'&&it.counts!==false}).forEach(function(it){
+      var left=(it.payments||[]).filter(function(p){return !p.tx});
+      h+=fhRow('',E(it.short||it.name)+'<span class="tag out">not charged</span>',left.length?'due '+left.map(function(p){return E(dShort(p.date))}).join(' and '):'','<span class="out">−'+usd(Math.max((it.total||0)-paidOf(it,out),0))+'</span>');
+    });
   }else h+='<div class="empty">Waiting for Finance Hub.</div>';
   h+='</section>';
 
@@ -1243,6 +1247,7 @@ function wirePlan(){
   var app=document.getElementById('app'),F='/api/funds/wedding-honeymoon';
   function on(sel,fn){app.querySelectorAll(sel).forEach(function(b){b.addEventListener('click',function(){fn(b)})})}
   function done(p){p.then(loadPlan).catch(function(e){alert(e.message)})}
+  app.querySelectorAll('.od-row').forEach(function(r){function t(){var l=r.nextElementSibling;l.hidden=!l.hidden;r.setAttribute('aria-expanded',String(!l.hidden))}r.addEventListener('click',t);r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
   on('[data-draw]',function(b){var note=prompt('What was it for? (optional)','');if(note===null)return;done(fh(F+'/transactions',{method:'POST',body:{tx_id:b.dataset.draw,as:'out',note:note||'Taken out of the fund'}}))});
   on('[data-notfund]',function(b){done(fh(F+'/ignore',{method:'POST',body:{tx_id:b.dataset.notfund}}))});
   on('[data-recv]',function(b){
