@@ -48,8 +48,13 @@ Personal project: never touch work locations or accounts from here (see ~/Person
   waiting · empty circle not yet. Paid rows say when and where ("paid Sep 26 · Apple Card", from Finance Hub);
   booked rows carry a "Booked" tag, the next payment and the free-cancel date. Group headers show done/total and
   what is committed. No summary subheaders.
-- **Coming up** (right): to-dos, Waiting on (per place asked), what to book by when (batched by `via`),
-  payments due, last days to cancel free.
+- **Status chips** (one per open item, from `chipFor`): Act now (green; "· N days left" when there is a `book_by`,
+  red in the last 7 days) · Opens in N days (blue; from `opens`, a date before which it can't be booked) ·
+  Waiting on X (amber; status `requested`) · grey holds from `hold` (+ `hold_until` countdown), e.g.
+  "In the Mandarin email", "Tabled", "Decide after the bids". Use `opens` for booking windows (Sundays 90 days,
+  Sorn 90, Single Fin ~60, Klook ~4 months) and `book_by` for real deadlines. Don't write "book by" text in `how`.
+- **Coming up** is a countdown list: Now (act-now items and to-dos), Waiting, then dated rows ("15d · Jan 5"):
+  windows opening (grouped by date), payments due, last days to cancel free.
 
 ## Keeping it current
 - When Warren books something: set the item to `booked` with `total`, `conf`, `payments` and `cancel_by`; add

@@ -338,7 +338,6 @@ footer{border-top:1px solid var(--line-2);padding:24px 0 64px;font-size:12.5px;c
 .fh .l1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fh .l2{font-size:12.5px;color:var(--muted);margin-top:1px}
 .fh .amt{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.fh .when{width:52px;flex:none;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
 .fh .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:6px;background:var(--surface-2);color:var(--muted);margin-left:6px;white-space:nowrap;vertical-align:1px}
 .fh .tag.warn{background:var(--warn-bg);color:var(--warn-text)}
 .fh .tag.out{background:var(--out-wash);color:var(--out-text)}
@@ -378,6 +377,20 @@ footer{border-top:1px solid var(--line-2);padding:24px 0 64px;font-size:12.5px;c
 .fh .pick button:first-child{border-top:0}
 .fh .pick button:hover{background:var(--surface-2)}
 .fh .wrap-rows .l1{white-space:normal}
+.fh .chip{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap;margin-right:8px;vertical-align:1px}
+.fh .chip.go{background:var(--in-wash);color:var(--in-text)}
+.fh .chip.soon{background:rgba(37,125,224,.11);color:#1c5fad}
+.fh .chip.wait{background:var(--warn-bg);color:var(--warn-text)}
+.fh .chip.hold{background:var(--surface-2);color:var(--muted)}
+.fh .chip.late{background:var(--out-wash);color:var(--out-text)}
+@media (prefers-color-scheme:dark){.fh .chip.soon{background:rgba(51,140,237,.16);color:#7db6f5}}
+.fh .when{width:64px;flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.fh .cd{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
+.fh .cd.go{color:var(--in-text)}
+.fh .cd.wait{color:var(--warn-text)}
+.fh .cd.soon{color:#1c5fad}
+.fh .cd.late{color:var(--out-text)}
+.fh .cd-date{font-size:11px;color:var(--muted)}
 .fh .od-row{cursor:pointer}
 .fh .od-list{padding:0 0 6px 28px;font-size:12.5px;color:var(--muted)}
 .fh .od-line{display:flex;justify-content:space-between;padding:2px 0;font-variant-numeric:tabular-nums}
@@ -1139,6 +1152,16 @@ function totals(){
   t.spent+=t.pending;t.all=t.received+t.pledged;t.free=t.all-t.spent-t.booked;t.freeCash=t.received-t.spent-t.booked;
   return t;
 }
+// One status chip per open item: Act now (green) · Opens in N days (blue) · Waiting (amber) · Held (grey).
+function chipFor(it){
+  var s=st(it),t=todayLocalISO();
+  if(s==='requested')return {c:'wait',t:'Waiting on '+(it.requested_from||'a reply')};
+  if(s!=='todo')return null;
+  if(it.hold)return {c:'hold',t:it.hold+(it.hold_until?' · '+Math.max(daysBetween(t,it.hold_until),0)+' days':'')};
+  if(it.opens&&it.opens>t){var n=daysBetween(t,it.opens);return {c:'soon',t:n===1?'Opens tomorrow':'Opens in '+n+' days'}}
+  if(it.book_by&&it.book_by!=='now'){var m=daysBetween(t,it.book_by);if(m<0)return {c:'late',t:'Overdue'};return {c:m<=7?'late':'go',t:'Act now · '+m+' day'+(m===1?'':'s')+' left'}}
+  return {c:'go',t:'Act now'};
+}
 function fhRow(ck,l1,l2,amt,extra){
   return '<div class="li">'+(ck||'')+'<div class="grow"><div class="l1">'+l1+'</div>'+(l2?'<div class="l2">'+l2+'</div>':'')+'</div>'+(amt!=null?'<div class="amt">'+amt+'</div>':'')+(extra||'')+'</div>';
 }
@@ -1206,8 +1229,7 @@ function planHTML(){
       if(s==='paid')l2.push(pend?'charged '+(it.charged_on?E(dShort(it.charged_on)):'')+' · not in Finance Hub yet':E(paidWhere(it)));
       if(it.conf&&(s==='paid'||s==='booked'))l2.push('#'+E(it.conf));
       if(s==='booked'){var n=nextPay(it);if(n)l2.push(usd(n.amount)+' due '+E(dShort(n.date)));if(it.cancel_by)l2.push('free cancel to '+E(dShort(it.cancel_by)))}
-      if(s==='requested')l2.push('<span class="warn-t">asked '+(it.requested_on?E(dShort(it.requested_on)):'')+(it.requested_from?' · waiting on '+E(it.requested_from):'')+'</span>');
-      if(s==='todo'&&it.book_by)l2.push(isNow(it.book_by)?'<span class="warn-t">book now</span>':'book by '+E(dShort(it.book_by)));
+      if(s==='requested'&&it.requested_on)l2.push('asked '+E(dShort(it.requested_on)));
       if(s==='todo'&&VIA_SUB[it.via])l2.push(E(VIA_SUB[it.via]));
       if(s==='todo'&&it.how)l2.push(E(it.how));
       if(it.url&&s!=='paid')l2.push('<a href="'+E(it.url)+'" target="_blank" rel="noopener">official site</a>');
@@ -1215,6 +1237,7 @@ function planHTML(){
       if(s==='paid')amt='<span class="out">−'+usd(amountOf(it))+'</span>';
       else if(s==='booked')amt=amountOf(it)?'<span class="out">−'+usd(amountOf(it))+'</span><span class="tag out">Booked</span>':'<span class="tag">Reserved</span>';
       else amt='<span class="muted">'+(it.est?'~'+usd0(it.est):'—')+'</span>';
+      var chip=chipFor(it);if(chip)amt='<span class="chip '+chip.c+'">'+E(chip.t)+'</span>'+amt;
       h+=fhRow(ck,E(it.name),l2.join(' · ')+(it.todo&&s!=='paid'?'<div class="warn-t">→ '+E(it.todo)+'</div>':''),amt);
     });
   });
@@ -1234,26 +1257,37 @@ function planHTML(){
   }
   h+='</section>';
 
-  // Coming up: to-dos, what to book by when, charges on the way, last days to cancel free.
-  var rows=[],batch={},waiting={};
+  // Coming up: countdowns. Now (act now + to-dos), Waiting, then dated items by days to go.
+  var ev=[],group={},waiting={};
   items().forEach(function(it){
     var s=st(it),name=it.short||it.name;
-    if(it.todo&&s!=='paid')rows.push({d:isNow(it.todo_by||'now')?'now':it.todo_by,t:it.todo,warn:true});
+    if(it.todo&&s!=='paid')ev.push({d:isNow(it.todo_by||'now')?'now':it.todo_by,t:it.todo,k:'todo',warn:true});
     if(s==='requested'){var w=it.requested_from||'';(waiting[w]=waiting[w]||{on:it.requested_on,n:[]}).n.push(name)}
-    if(s==='todo'&&it.book_by){var d=isNow(it.book_by)?'now':it.book_by,k=d+'|'+(it.via||'');(batch[k]=batch[k]||{d:d,via:it.via,n:[]}).n.push(name)}
-    if(s==='booked'||s==='check'){
-      (it.payments||[]).forEach(function(p){if(!p.tx&&p.date>=today)rows.push({d:p.date,t:name+': '+p.what,amt:p.amount,warn:s==='check'})});
-      if(it.cancel_by&&it.cancel_by>=today)rows.push({d:it.cancel_by,t:'Last day to cancel '+name+' free',warn:s==='check'});
+    if(s==='todo'&&!it.hold){
+      var g=(it.opens&&it.opens>today)?{d:it.opens,k:'opens'}:{d:'now',k:'act'};
+      var key=g.d+'|'+g.k;(group[key]=group[key]||{d:g.d,k:g.k,n:[]}).n.push(name+(g.k==='act'&&it.book_by&&it.book_by!=='now'?' ('+daysBetween(today,it.book_by)+' days left)':''));
+    }
+    if(s==='booked'){
+      (it.payments||[]).forEach(function(p){if(!p.tx&&p.date>=today)ev.push({d:p.date,t:name+': '+p.what,amt:p.amount,k:'charge'})});
+      if(it.cancel_by&&it.cancel_by>=today)ev.push({d:it.cancel_by,t:'Last day to cancel '+name+' free',k:'cancel'});
     }
   });
-  Object.keys(waiting).forEach(function(k){var w=waiting[k];rows.push({d:'wait',on:w.on,t:'Waiting on '+(k||'a reply')+': '+w.n.join(', ')})});
-  Object.keys(batch).forEach(function(k){var b=batch[k];rows.push({d:b.d,t:(VIA[b.via]||'Book')+': '+b.n.join(', ')})});
-  rows.sort(function(a,b){var x=a.d==='now'?'0':a.d==='wait'?'1':a.d,y=b.d==='now'?'0':b.d==='wait'?'1':b.d;return x<y?-1:x>y?1:(a.warn?-1:0)});
+  Object.keys(group).forEach(function(k){var g=group[k];ev.push({d:g.d,k:g.k,t:(g.k==='act'?'Act now: ':'Opens: ')+g.n.join(', ')})});
+  Object.keys(waiting).forEach(function(k){var w=waiting[k];ev.push({d:'wait',on:w.on,k:'wait',t:'Waiting on '+(k||'a reply')+': '+w.n.join(', ')})});
+  var rank=function(e){return e.d==='now'?(e.k==='act'?'0':'0b'):e.d==='wait'?'1':e.d};
+  ev.sort(function(a,b){var x=rank(a),y=rank(b);return x<y?-1:x>y?1:0});
+  var when=function(e){
+    if(e.d==='now')return '<span class="cd go">Now</span>';
+    if(e.d==='wait')return '<span class="cd wait">Waiting</span>';
+    var n=daysBetween(today,e.d);
+    return '<span class="cd'+(n<=7?' late':e.k==='opens'?' soon':'')+'">'+(n===0?'Today':n+'d')+'</span><span class="cd-date">'+E(dShort(e.d))+'</span>';
+  };
   h+='<section class="card wrap-rows"><h2>Coming up</h2>'
-    +rows.map(function(r){return fhRow('<span class="when'+(r.d==='now'||r.warn?' warn-t':'')+'">'+(r.d==='now'?'Now':r.d==='wait'?'Waiting':E(dShort(r.d)))+'</span>',E(r.t),r.d==='now'?'':r.d==='wait'?(r.on?'asked '+E(dShort(r.on)):''):daysBetween(today,r.d)+' days',r.amt?'<span class="out">−'+usd(r.amt)+'</span>':'')}).join('')
+    +ev.map(function(e){return fhRow('<span class="when">'+when(e)+'</span>',E(e.t),e.d==='wait'&&e.on?'asked '+E(dShort(e.on)):'',e.amt?'<span class="out">−'+usd(e.amt)+'</span>':'')}).join('')
     +'</section></div>';
   return h+'</div></div>';
 }
+
 function wirePlan(){
   var app=document.getElementById('app'),F='/api/funds/wedding-honeymoon';
   function on(sel,fn){app.querySelectorAll(sel).forEach(function(b){b.addEventListener('click',function(){fn(b)})})}
