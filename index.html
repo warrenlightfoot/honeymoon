@@ -456,7 +456,7 @@ const days = [
     day: 7, dayName: 'Monday', dateShort: 'May 3', date: '2027-05-03', leg: 'bangkok', tz: TZ.bali, sun: 'bkk',
     vibe: 'Bali \u2192 Bangkok', location: 'Uluwatu, then Bangkok', hotel: 'Mandarin Oriental Bangkok', hotelMap: 'Mandarin Oriental, Bangkok', hotelNight: 'Night 1 of 5',
     headline: 'Last Pool, First River',
-    details: 'The Thai Airways nonstop leaves late afternoon, so the morning is yours: terrace breakfast, pack while the villa is still cool, then the pool one more time and lunch at the Sundeck at noon. Checkout is noon; ask for 1 PM at check in (late checkout for IHG members runs to 2 when there is room), car at 1:30. TG432 at 4:55 PM lands Suvarnabhumi at 8:05 (times firm up when the 2027 schedule loads). TDAC already filed, so immigration is a stamp. Pre arranged hotel car, never a street taxi after a flight, about an hour into the city. Check in at the Mandarin Oriental on the Chao Phraya, in business since 1876, and go straight to the Bamboo Bar for one drink and the jazz. The terrace dinner can wait for a night you are not tired.',
+    details: 'The Thai Airways nonstop leaves late afternoon, so the morning is yours: terrace breakfast, pack while the villa is still cool, then the pool one more time and lunch at the Sundeck at noon. Checkout at 12:45 (standard is noon, so ask at check in; IHG members can stay to 2 when there is room), car at 1:15. TG432 leaves at 4:40 PM and lands at Suvarnabhumi at 7:50, seats together, one checked bag each. TDAC already filed, so immigration is a stamp. Pre arranged hotel car, never a street taxi after a flight, about an hour into the city. Check in at the Mandarin Oriental on the Chao Phraya, in business since 1876, and go straight to the Bamboo Bar for one drink and the jazz. The terrace dinner can wait for a night you are not tired.',
   },
   {
     day: 8, dayName: 'Tuesday', dateShort: 'May 4', date: '2027-05-04', leg: 'bangkok', tz: TZ.bangkok, sun: 'bkk',
@@ -630,14 +630,14 @@ const schedules = {
     { time: '8:30 AM', title: 'Breakfast on the terrace', dur: '45m' },
     { time: '9:15 AM', title: 'Pack for Bangkok', dur: '45m', note: 'Swimsuits and the flight clothes stay out' },
     { time: '10:00 AM', title: 'Pool, one more time', dur: '2h' },
-    { time: '12:00 PM', title: 'Sundeck lunch', map: 'Six Senses Uluwatu, Bali', dur: '1h' },
-    { time: '1:00 PM', title: 'Checkout', dur: '30m', note: 'Standard is noon. Ask for 1 PM at check in; IHG members get to 2 when there is room' },
-    { time: '1:30 PM', title: 'Hotel car to the airport', dur: '50m', kind: 'transit' },
-    { time: '2:20 PM', title: 'Denpasar', map: 'I Gusti Ngurah Rai International Airport, Bali', dur: '2h 35m', key: true },
-    { time: '4:55 PM', title: 'TG432 to Bangkok', dur: '4h 10m', note: 'Thai Airways nonstop. Times approximate until the 2027 schedule loads', key: true },
-    { time: '8:05 PM', title: 'Bangkok', map: 'Suvarnabhumi Airport, Bangkok', dur: '45m', note: 'TDAC filed. Visa free stamp on a US passport', key: true, tz: 420 },
-    { time: '8:50 PM', title: 'Hotel car into the city', dur: '55m', kind: 'transit', note: 'Pre arranged. Not a street taxi', tz: 420 },
-    { time: '9:45 PM', title: 'Mandarin Oriental, riverside', map: 'Mandarin Oriental, Bangkok', dur: '30m', key: true, tz: 420 },
+    { time: '12:00 PM', title: 'Sundeck lunch', map: 'Six Senses Uluwatu, Bali', dur: '45m' },
+    { time: '12:45 PM', title: 'Checkout', dur: '30m', note: 'Standard is noon, so ask at check in; IHG members get to 2 when there is room' },
+    { time: '1:15 PM', title: 'Hotel car to the airport', dur: '50m', kind: 'transit' },
+    { time: '2:05 PM', title: 'Denpasar', map: 'I Gusti Ngurah Rai International Airport, Bali', dur: '2h 35m', key: true },
+    { time: '4:40 PM', title: 'TG432 to Bangkok', dur: '4h 10m', note: 'Thai Airways nonstop, seats together. One 23 kg checked bag and a 7 kg carry on each', key: true },
+    { time: '7:50 PM', title: 'Bangkok', map: 'Suvarnabhumi Airport, Bangkok', dur: '45m', note: 'TDAC filed. Visa free stamp on a US passport', key: true, tz: 420 },
+    { time: '8:35 PM', title: 'Hotel car into the city', dur: '55m', kind: 'transit', note: 'Pre arranged. Not a street taxi', tz: 420 },
+    { time: '9:30 PM', title: 'Mandarin Oriental, riverside', map: 'Mandarin Oriental, Bangkok', dur: '30m', key: true, tz: 420 },
     { time: '10:15 PM', title: 'The Bamboo Bar', map: 'The Bamboo Bar, Mandarin Oriental Bangkok', dur: '1h', note: 'Jazz since 1953. One drink, then bed', key: true, tz: 420 },
   ],
   8: [
@@ -736,7 +736,7 @@ const essentials = {
   flights: [
     { id: 'qatar', when: 'Tue Apr 27', what: 'Qatar QR732, Dallas Fort Worth 10:50 PM to Doha 9:20 PM Wednesday' },
     { id: 'qatar', when: 'Thu Apr 29', what: 'Qatar QR962, Doha 3:05 AM to Denpasar 5:35 PM. Same ticket' },
-    { id: 'thai', when: 'Mon May 3', what: 'Thai Airways TG432, Denpasar 4:55 PM to Bangkok 8:05 PM. Separate ticket' },
+    { id: 'thai', when: 'Mon May 3', what: 'Thai Airways TG432, Denpasar 4:40 PM to Bangkok 7:50 PM. Separate ticket, one checked bag each' },
     { id: 'qatar', when: 'Sat May 8', what: 'Qatar QR829, Bangkok 9:05 PM to Doha 11:40 PM' },
     { id: 'qatar', when: 'Sun May 9', what: 'Qatar QR731, Doha 1:50 AM to Dallas Fort Worth 9:50 AM' },
   ],
@@ -1123,13 +1123,14 @@ function nextPay(it){var n=null;(it.payments||[]).forEach(function(p){if(!p.tx&&
 // Money in (received + pledged) against what is spent and what is booked but not charged yet.
 // Estimates for things not booked yet are informational only: t.planned is shown, never subtracted.
 function totals(){
-  var f=PL.fund||{},out=fundOut(),t={received:f.received||0,pledged:f.pledged_open||0,spent:f.spent||0,left:f.left||0,booked:0,planned:0,honeymoon:0};
+  var f=PL.fund||{},out=fundOut(),t={received:f.received||0,pledged:f.pledged_open||0,spent:f.spent||0,left:f.left||0,booked:0,planned:0,pending:0};
   items().forEach(function(it){
     if(it.counts===false)return;var s=st(it);
     if(s==='booked')t.booked+=Math.max((it.total||0)-paidOf(it,out),0);
     else if(s==='todo'||s==='budget')t.planned+=it.est||0;
+    else if(s==='paid')t.pending+=Math.max((it.total||0)-paidOf(it,out),0); // charged on a card, not in Finance Hub yet
   });
-  t.all=t.received+t.pledged;t.free=t.all-t.spent-t.booked;t.freeCash=t.received-t.spent-t.booked;
+  t.spent+=t.pending;t.all=t.received+t.pledged;t.free=t.all-t.spent-t.booked;t.freeCash=t.received-t.spent-t.booked;
   return t;
 }
 function fhRow(ck,l1,l2,amt,extra){
@@ -1186,8 +1187,9 @@ function planHTML(){
       if(s==='todo'&&it.book_by)l2.push(isNow(it.book_by)?'<span class="warn-t">book now</span>':'book by '+E(dShort(it.book_by)));
       if(s==='todo'&&VIA_SUB[it.via])l2.push(E(VIA_SUB[it.via]));
       if(s==='todo'&&it.how)l2.push(E(it.how));
+      if(it.url&&s!=='paid')l2.push('<a href="'+E(it.url)+'" target="_blank" rel="noopener">official site</a>');
       if(s==='budget')l2.push('spending money');
-      if(s==='paid')amt='<span class="out">−'+usd(paidOf(it,out)||it.total||0)+'</span>';
+      if(s==='paid')amt='<span class="out">−'+usd(Math.max(paidOf(it,out),it.total||0))+'</span>'+(paidOf(it,out)<(it.total||0)-0.005?'<span class="tag">not in Finance Hub yet</span>':'');
       else if(s==='booked')amt='<span class="out">−'+usd(it.total||0)+'</span><span class="tag out">not charged</span>';
       else if(s==='check')amt='<span class="muted">'+usd(it.total||0)+'</span><span class="tag warn">not counted</span>';
       else amt='<span class="muted">'+(it.est?'~'+usd0(it.est):'—')+'</span>';
@@ -1217,6 +1219,7 @@ function planHTML(){
       h+='<div class="li od-row" role="button" tabindex="0" aria-expanded="false"><div class="grow"><div class="l1">Overdraft pulls<span class="tag">'+od.length+'</span></div><div class="l2">'+E(dShort(dd[0]))+' – '+E(dShort(dd[dd.length-1]))+' · click to see each</div></div><div class="amt"><span class="out">−'+usd(odSum)+'</span></div></div>'
         +'<div class="od-list" hidden>'+od.map(function(o){return '<div class="od-line"><span>'+E(dShort(o.date))+'</span><span class="out">−'+usd(o.amount)+'</span></div>'}).join('')+'</div>';
     }
+    items().filter(function(it){return st(it)==='paid'&&paidOf(it,out)<(it.total||0)-0.005}).forEach(function(it){h+=fhRow('',E(it.short||it.name)+'<span class="tag">not in Finance Hub yet</span>',it.charged_on?'charged '+E(dShort(it.charged_on)):'','<span class="out">−'+usd((it.total||0)-paidOf(it,out))+'</span>')});
     items().filter(function(it){return st(it)==='booked'&&it.counts!==false}).forEach(function(it){
       var left=(it.payments||[]).filter(function(p){return !p.tx});
       h+=fhRow('',E(it.short||it.name)+'<span class="tag out">not charged</span>',left.length?'due '+left.map(function(p){return E(dShort(p.date))}).join(' and '):'','<span class="out">−'+usd(Math.max((it.total||0)-paidOf(it,out),0))+'</span>');
