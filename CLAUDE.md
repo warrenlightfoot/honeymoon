@@ -37,16 +37,19 @@ Personal project: never touch work locations or accounts from here (see ~/Person
 - Visual check: headless Chrome `--screenshot` of `http://localhost:4748/#plan` with `--virtual-time-budget=6000`.
 
 ## The Plan tab
-- **Burn-down:** money in (received + pledged) as one bar: Spent (red) | Booked, not charged (red hatched) |
-  Free to spend (green). A tick marks where received money ends and the pledge begins; a line warns if what is
-  booked only fits with the pledge. Then the brokerage cash check.
-- **Estimates never count** (Warren, 2026-12-21): `est` on items not booked yet is shown on the checklist ("~$580")
-  and as one informational total in its header, but is never subtracted or added into any total.
-- **Checklist** (left): every item grouped (Travel, Hotels, Bali, Bangkok, Before you go, On the trip, Wedding),
-  ✓ / ○ / ! on the left, real or estimated cost on the right.
-- **Money** (right): In (green); Out (red) split into Wedding, Honeymoon, Overdraft pulls, Not on the checklist yet
-  (fund charges are matched to items by `tx`); Booked, not charged yet.
-- **Coming up** (right): to-dos, what to book by when (batched by `via`), payments due, last days to cancel free.
+- **The bar** covers all the money (received + pledged): Spent (red) | Booked (red stripes) | Free (green) |
+  Pledged (green stripes). The big number is **Free to spend = received − spent − booked**: the pledge only counts
+  once it arrives. Card charges not yet in Finance Hub (a paid item whose `tx` is not linked yet) count as spent.
+  Under it, one line reconciles the brokerage cash: cash = free + booked + charged-to-card-not-yet-moved.
+- **Estimates never count** (Warren, 2026-12-21): `est` on items not booked yet shows as a grey "~$580" only.
+- **One ledger, "Checklist and money"** (left): Money in (received, and pledges with green stripes + "It arrived"),
+  then each group sorted by price, highest first, then "Taken out of the fund" (overdraft pulls, collapsed; any fund
+  charge not matched to an item). Icons: filled green ✓ paid · outlined green ✓ booked · amber half-circle asked and
+  waiting · empty circle not yet. Paid rows say when and where ("paid Sep 26 · Apple Card", from Finance Hub);
+  booked rows carry a "Booked" tag, the next payment and the free-cancel date. Group headers show done/total and
+  what is committed. No summary subheaders.
+- **Coming up** (right): to-dos, Waiting on (per place asked), what to book by when (batched by `via`),
+  payments due, last days to cancel free.
 
 ## Keeping it current
 - When Warren books something: set the item to `booked` with `total`, `conf`, `payments` and `cancel_by`; add

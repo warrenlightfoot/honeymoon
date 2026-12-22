@@ -347,17 +347,22 @@ footer{border-top:1px solid var(--line-2);padding:24px 0 64px;font-size:12.5px;c
 .fh .ck.todo{box-shadow:inset 0 0 0 1.5px var(--ghost)}
 .fh .ck.warn{background:var(--warn-bg);color:var(--warn-text)}
 .fh .ck.budget{box-shadow:inset 0 0 0 1.5px var(--border)}
+.fh .ck.booked{box-shadow:inset 0 0 0 1.5px var(--in);color:var(--in)}
+.fh .ck.got{background:var(--in-wash);color:var(--in-text);box-shadow:inset 0 0 0 1.5px var(--in)}
+.fh .ck.pledge{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--in) 55%,transparent) 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1.5px var(--in)}
+.fh .tag.pledged{background:var(--in-wash);color:var(--in-text)}
 .fh .ck.req{box-shadow:inset 0 0 0 1.5px var(--warn-text);background:linear-gradient(90deg,var(--warn-bg) 50%,transparent 50%)}
 .fh .btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:9px;padding:3px 9px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
 .fh .btn:hover{background:var(--surface-2)}
 .fh .figure{font-size:40px;font-weight:750;letter-spacing:-.025em;line-height:1.1;font-variant-numeric:tabular-nums}
 .fh .hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.fh .tw{position:relative;margin:16px 0 22px}
+.fh .tw{position:relative;margin:16px 0 10px}
 .fh .thermo{display:flex;gap:2px;height:22px;border-radius:99px;overflow:hidden;background:var(--surface-2)}
 .fh .thermo i{display:block;height:100%}
 .fh .s-spent{background:var(--out)}
 .fh .s-booked{background:repeating-linear-gradient(135deg,var(--out) 0 5px,color-mix(in srgb,var(--out) 55%,transparent) 5px 9px)}
 .fh .s-free{background:var(--in)}
+.fh .s-pledged{background:repeating-linear-gradient(135deg,var(--in) 0 5px,color-mix(in srgb,var(--in) 45%,transparent) 5px 9px)}
 .fh .tick{position:absolute;top:-4px;height:30px;width:2px;background:var(--text);border-radius:1px}
 .fh .tick-l{position:absolute;top:31px;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap}
 .fh .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
@@ -1145,88 +1150,88 @@ function planHTML(){
   var f=PL.fund,out=fundOut(),T=totals(),today=todayLocalISO(),away=daysBetween(today,trip.start);
   h+='<h1>Wedding &amp; honeymoon <span class="sub">trip in '+away+' days</span></h1>';
 
-  // Burn-down: red is going out, green is still free.
+  // The bar: all the money (received + pledged) split into spent | booked | free | pledged.
   if(f){
-    var tot=Math.max(T.all,0.01),pct=function(x){return (Math.max(x,0)/tot*100).toFixed(2)+'%'},cash=T.received/tot*100;
-    var ho=f.holding;
-    h+='<section class="card"><div class="hero-top"><div><div class="sub">Free to spend'+info('Money in (received plus the pledge), minus what’s spent and what’s booked but not charged yet. Estimates for things not booked yet are not counted.')+'</div>'
-      +'<div class="figure '+(T.free<0?'out':'in')+'">'+(T.free<0?'−':'')+usd(T.free)+'</div></div>'
-      +'<div class="sub" style="text-align:right">of <b class="num" style="color:var(--text)">'+usd(T.all)+'</b> in all</div></div>'
-      +'<div class="tw"><div class="thermo" role="img" aria-label="Spent '+usd(T.spent)+', booked '+usd(T.booked)+', free '+usd(Math.max(T.free,0))+'">'
+    var tot=Math.max(T.all,0.01),pct=function(x){return (Math.max(x,0)/tot*100).toFixed(2)+'%'};
+    var freeIn=Math.max(T.freeCash,0),pledgedIn=Math.max(T.all-T.spent-T.booked-freeIn,0),ho=f.holding;
+    h+='<section class="card"><div class="hero-top"><div><div class="sub">Free to spend'+info('Money already in the fund, minus what’s spent and what’s booked. The pledge counts once it arrives. Estimates for things not booked yet never count.')+'</div>'
+      +'<div class="figure '+(T.freeCash<0?'out':'in')+'">'+(T.freeCash<0?'−':'')+usd(T.freeCash)+'</div></div>'
+      +'<div class="sub" style="text-align:right">'+(T.pledged?'<span class="in">+ '+usd(T.pledged)+' pledged</span><br>':'')+'of <b style="color:var(--text)">'+usd(T.all)+'</b> in all</div></div>'
+      +'<div class="tw"><div class="thermo" role="img" aria-label="Spent '+usd(T.spent)+', booked '+usd(T.booked)+', free '+usd(freeIn)+', pledged '+usd(T.pledged)+'">'
       +(T.spent?'<i class="s-spent" style="width:'+pct(T.spent)+'"></i>':'')+(T.booked?'<i class="s-booked" style="width:'+pct(T.booked)+'"></i>':'')
-      +(T.free>0?'<i class="s-free" style="width:'+pct(T.free)+'"></i>':'')+'</div>'
-      +(T.pledged?'<b class="tick" style="left:calc('+cash.toFixed(2)+'% - 1px)"></b><span class="tick-l" style="left:'+cash.toFixed(2)+'%">'+usd0(T.received)+' here · '+usd0(T.pledged)+' pledged</span>':'')+'</div>'
-      +'<div class="key"><span><i class="sw s-spent"></i>Spent <b>'+usd(T.spent)+'</b></span><span><i class="sw s-booked"></i>Booked, not charged <b>'+usd(T.booked)+'</b></span>'
-      +'<span><i class="sw s-free"></i>Free <b>'+usd(Math.max(T.free,0))+'</b></span></div>';
-    if(T.pledged&&T.freeCash<0)h+='<div class="fcheck warn-t">Without the '+usd0(T.pledged)+' pledge, what’s booked is '+usd(-T.freeCash)+' more than the money here.</div>';
+      +(freeIn?'<i class="s-free" style="width:'+pct(freeIn)+'"></i>':'')+(pledgedIn?'<i class="s-pledged" style="width:'+pct(pledgedIn)+'"></i>':'')+'</div></div>'
+      +'<div class="key"><span><i class="sw s-spent"></i>Spent <b>'+usd(T.spent)+'</b></span><span><i class="sw s-booked"></i>Booked <b>'+usd(T.booked)+'</b></span>'
+      +'<span><i class="sw s-free"></i>Free <b>'+usd(freeIn)+'</b></span>'+(T.pledged?'<span><i class="sw s-pledged"></i>Pledged <b>'+usd(T.pledged)+'</b></span>':'')+'</div>';
     if(ho){
-      h+=ho.status==='covered'?'<div class="fcheck in">✓ '+usd(T.left)+' left, matching your '+E(ho.name)+' cash'+(Math.abs(ho.cushion)<0.005?' to the penny':' (plus '+usd(ho.cushion)+' of yours)')+'</div>'
-        :'<div class="fcheck out">⚠ '+E(ho.name)+' cash is '+usd(-ho.cushion)+' short of what the fund should have. Sort the withdrawals below.</div>';
+      if(ho.status==='covered'){
+        var parts=[usd(T.freeCash)+' free',usd(T.booked)+' booked'];if(T.pending>0.005)parts.push(usd(T.pending)+' already charged to your card');
+        h+='<div class="fcheck">Your '+E(ho.name)+' holds <b>'+usd(T.left)+'</b> = '+parts.join(' + ')+'. <span class="in">✓ '+(Math.abs(ho.cushion)<0.005?'Matches to the penny':'Covered, plus '+usd(ho.cushion)+' of yours')+'</span>'
+          +info('Checked against the account’s cash in Finance Hub. Card charges come out of this cash once you pay the card from the fund.')+'</div>';
+      }else h+='<div class="fcheck out">⚠ '+E(ho.name)+' cash is '+usd(-ho.cushion)+' short of what the fund should have. Sort the withdrawals below.</div>';
       (ho.needs_review||[]).forEach(function(t){h+=fhRow('',E(t.name)+' → '+E(t.account),E(dShort(t.date)),'<span class="out">−'+usd(t.amount)+'</span>',
         ' <button class="btn" data-draw="'+E(t.tx_id)+'">Spent from the fund</button><button class="btn" data-notfund="'+E(t.tx_id)+'">Not fund money</button>')});
     }
     h+='</section>';
-  }else{
-    h+='<section class="card"><div class="empty">Finance Hub isn’t answering at localhost:4747, so the money is missing. Once it’s running, reload.</div></section>';
-  }
+  }else h+='<section class="card"><div class="empty">Finance Hub isn’t answering at localhost:4747, so the money is missing. Once it’s running, reload.</div></section>';
 
-  h+='<div class="split">';
-  // Checklist: every item, grouped, with status on the left and money on the right.
-  var groups=PL.plan.groups||[],bookable=items().filter(function(it){return st(it)!=='budget'&&it.counts!==false}),done=bookable.filter(function(it){return st(it)==='paid'||st(it)==='booked'}).length,asked=bookable.filter(function(it){return st(it)==='requested'}).length;
-  h+='<section class="card"><h2>Checklist <span class="sub">'+done+' of '+bookable.length+' booked'+(asked?' · '+asked+' waiting to hear back':'')+' · about '+usd0(T.planned)+' more to book (estimates, not counted)</span></h2>';
-  groups.forEach(function(g){
-    var gi=items().filter(function(it){return it.group===g});if(!gi.length)return;
-    var gb=gi.filter(function(it){return st(it)!=='budget'&&it.counts!==false}),gd=gb.filter(function(it){return st(it)==='paid'||st(it)==='booked'}).length;
-    var gsum=gi.reduce(function(s,it){if(it.counts===false)return s;var x=st(it);return s+((x==='paid'||x==='booked')?(it.total||0):0)},0);
+  // One ledger: money in, every item (paid, booked, asked, not yet), and money taken out of the fund.
+  var amountOf=function(it){var s=st(it);return (s==='paid'||s==='booked')?Math.max(it.total||0,paidOf(it,out)):(it.est||0)};
+  var paidWhere=function(it){
+    var ids=(it.tx||[]).concat((it.payments||[]).filter(function(p){return p.tx}).map(function(p){return p.tx}));
+    var o=ids.map(function(id){return out[id]}).filter(Boolean)[0];
+    return o?'paid '+dShort(o.date)+(o.account?' · '+o.account:''):'';
+  };
+  h+='<div class="split"><section class="card"><h2>Checklist and money</h2>';
+  if(f&&f.money_in.length){
+    h+='<div class="grp"><span>Money in</span><span></span></div>';
+    f.money_in.forEach(function(m){
+      var p=m.status==='pledged';
+      h+=fhRow(p?'<span class="ck pledge"></span>':'<span class="ck got">+</span>',E(m.who||m.merchant||'Gift'),
+        p?(m.expected_date?'expected '+E(dShort(m.expected_date)):'pledged, not here yet'):'received '+E(dShort(m.date))+(m.account?' · '+E(m.account):''),
+        '<span class="in">'+(p?'':'+')+usd(m.amount)+'</span>'+(p?'<span class="tag pledged">Pledged</span>':''),
+        p?' <button class="btn" data-recv="'+m.entry_id+'">It arrived</button>':'');
+      if(p)h+='<div id="pick-'+m.entry_id+'"></div>';
+    });
+  }
+  (PL.plan.groups||[]).forEach(function(g){
+    var gi=items().filter(function(it){return it.group===g&&it.counts!==false}).sort(function(a,b){return amountOf(b)-amountOf(a)});
+    if(!gi.length)return;
+    var gb=gi.filter(function(it){return st(it)!=='budget'}),gd=gb.filter(function(it){return st(it)==='paid'||st(it)==='booked'}).length;
+    var gsum=gi.reduce(function(s,it){var x=st(it);return s+((x==='paid'||x==='booked')?amountOf(it):0)},0);
     h+='<div class="grp"><span>'+E(g)+'</span><span>'+(gb.length?gd+'/'+gb.length:'')+(gsum?(gb.length?' · ':'')+usd0(gsum):'')+'</span></div>';
     gi.forEach(function(it){
-      var s=st(it),ck,l2=[],amt;
-      ck=s==='paid'||s==='booked'?'<span class="ck done">✓</span>':s==='check'?'<span class="ck warn">!</span>':s==='budget'?'<span class="ck budget"></span>':s==='requested'?'<span class="ck req" title="Asked, waiting to hear back"></span>':'<span class="ck todo"></span>';
+      var s=st(it),l2=[],amt,pend=s==='paid'&&paidOf(it,out)<(it.total||0)-0.005;
+      var ck=s==='paid'?'<span class="ck done" title="Paid">✓</span>':s==='booked'?'<span class="ck booked" title="Booked, not paid yet">✓</span>':s==='requested'?'<span class="ck req" title="Asked, waiting to hear back"></span>':s==='budget'?'<span class="ck budget"></span>':'<span class="ck todo"></span>';
       if(it.for)l2.push(E(dShort(it.for)+(it.to?'–'+dShort(it.to):'')));
-      if(it.conf&&s!=='todo')l2.push('#'+E(it.conf));
-      if(s==='booked'||s==='check'){var n=nextPay(it);if(n)l2.push(usd(n.amount)+' due '+E(dShort(n.date)));if(it.cancel_by)l2.push('free cancel to '+E(dShort(it.cancel_by)))}
+      if(s==='paid')l2.push(pend?'charged '+(it.charged_on?E(dShort(it.charged_on)):'')+' · not in Finance Hub yet':E(paidWhere(it)));
+      if(it.conf&&(s==='paid'||s==='booked'))l2.push('#'+E(it.conf));
+      if(s==='booked'){var n=nextPay(it);if(n)l2.push(usd(n.amount)+' due '+E(dShort(n.date)));if(it.cancel_by)l2.push('free cancel to '+E(dShort(it.cancel_by)))}
       if(s==='requested')l2.push('<span class="warn-t">asked '+(it.requested_on?E(dShort(it.requested_on)):'')+(it.requested_from?' · waiting on '+E(it.requested_from):'')+'</span>');
       if(s==='todo'&&it.book_by)l2.push(isNow(it.book_by)?'<span class="warn-t">book now</span>':'book by '+E(dShort(it.book_by)));
       if(s==='todo'&&VIA_SUB[it.via])l2.push(E(VIA_SUB[it.via]));
       if(s==='todo'&&it.how)l2.push(E(it.how));
       if(it.url&&s!=='paid')l2.push('<a href="'+E(it.url)+'" target="_blank" rel="noopener">official site</a>');
       if(s==='budget')l2.push('spending money');
-      if(s==='paid')amt='<span class="out">−'+usd(Math.max(paidOf(it,out),it.total||0))+'</span>'+(paidOf(it,out)<(it.total||0)-0.005?'<span class="tag">not in Finance Hub yet</span>':'');
-      else if(s==='booked')amt='<span class="out">−'+usd(it.total||0)+'</span><span class="tag out">not charged</span>';
-      else if(s==='check')amt='<span class="muted">'+usd(it.total||0)+'</span><span class="tag warn">not counted</span>';
+      if(s==='paid')amt='<span class="out">−'+usd(amountOf(it))+'</span>';
+      else if(s==='booked')amt='<span class="out">−'+usd(amountOf(it))+'</span><span class="tag out">Booked</span>';
       else amt='<span class="muted">'+(it.est?'~'+usd0(it.est):'—')+'</span>';
       h+=fhRow(ck,E(it.name),l2.join(' · ')+(it.todo&&s!=='paid'?'<div class="warn-t">→ '+E(it.todo)+'</div>':''),amt);
     });
   });
-  h+='</section>';
-
-  // Money: one row per thing. Green in, red out; booked but not charged is red with a tag. Totals live in the bar above.
-  h+='<div><section class="card"><h2>Money'+info('Live from Finance Hub: real charges from the bank feeds and Apple Card. Tell Claude what a charge was (or note “wedding” or “honeymoon” on it in Finance Hub) and it lands here.')+'</h2>';
   if(f){
     var byTx={};items().forEach(function(it){(it.tx||[]).forEach(function(id){byTx[id]=it});(it.payments||[]).forEach(function(p){if(p.tx)byTx[p.tx]=it})});
-    f.money_in.forEach(function(m){
-      var p=m.status==='pledged';
-      h+=fhRow('',E(m.who||m.merchant||'Gift')+(p?'<span class="tag">pledged</span>':''),p?'':E(dShort(m.date)),
-        p?'<span class="muted">'+usd(m.amount)+'</span>':'<span class="in">+'+usd(m.amount)+'</span>',p?' <button class="btn" data-recv="'+m.entry_id+'">It arrived</button>':'');
-      if(p)h+='<div id="pick-'+m.entry_id+'"></div>';
-    });
-    var od=[];
-    f.money_out.forEach(function(o){
-      if(o.drawn){od.push(o);return}
-      var it=byTx[o.tx_id];
-      h+=fhRow('',E(it?it.name:(o.who||o.merchant||o.name))+(it?'':'<span class="tag warn">not on the checklist</span>'),E(dShort(o.date))+' · '+E(o.account||''),'<span class="out">−'+usd(o.amount)+'</span>');
-    });
-    if(od.length){
-      var odSum=od.reduce(function(a,o){return a+o.amount},0),dd=od.map(function(o){return o.date}).sort();
-      h+='<div class="li od-row" role="button" tabindex="0" aria-expanded="false"><div class="grow"><div class="l1">Overdraft pulls<span class="tag">'+od.length+'</span></div><div class="l2">'+E(dShort(dd[0]))+' – '+E(dShort(dd[dd.length-1]))+' · click to see each</div></div><div class="amt"><span class="out">−'+usd(odSum)+'</span></div></div>'
-        +'<div class="od-list" hidden>'+od.map(function(o){return '<div class="od-line"><span>'+E(dShort(o.date))+'</span><span class="out">−'+usd(o.amount)+'</span></div>'}).join('')+'</div>';
+    var od=f.money_out.filter(function(o){return o.drawn}),other=f.money_out.filter(function(o){return !o.drawn&&!byTx[o.tx_id]});
+    if(od.length||other.length){
+      var took=od.concat(other).reduce(function(a,o){return a+o.amount},0);
+      h+='<div class="grp"><span>Taken out of the fund</span><span>'+usd0(took)+'</span></div>';
+      other.forEach(function(o){h+=fhRow('<span class="ck done">✓</span>',E(o.who||o.merchant||o.name)+'<span class="tag warn">not on the checklist</span>','paid '+E(dShort(o.date))+(o.account?' · '+E(o.account):''),'<span class="out">−'+usd(o.amount)+'</span>')});
+      if(od.length){
+        var odSum=od.reduce(function(a,o){return a+o.amount},0),dd=od.map(function(o){return o.date}).sort();
+        h+='<div class="li od-row" role="button" tabindex="0" aria-expanded="false"><span class="ck done">✓</span><div class="grow"><div class="l1">Overdraft pulls<span class="tag">'+od.length+'</span></div><div class="l2">'+E(dShort(dd[0]))+' – '+E(dShort(dd[dd.length-1]))+' · into Checking Account · click to see each</div></div><div class="amt"><span class="out">−'+usd(odSum)+'</span></div></div>'
+          +'<div class="od-list" hidden>'+od.map(function(o){return '<div class="od-line"><span>'+E(dShort(o.date))+'</span><span class="out">−'+usd(o.amount)+'</span></div>'}).join('')+'</div>';
+      }
     }
-    items().filter(function(it){return st(it)==='paid'&&paidOf(it,out)<(it.total||0)-0.005}).forEach(function(it){h+=fhRow('',E(it.short||it.name)+'<span class="tag">not in Finance Hub yet</span>',it.charged_on?'charged '+E(dShort(it.charged_on)):'','<span class="out">−'+usd((it.total||0)-paidOf(it,out))+'</span>')});
-    items().filter(function(it){return st(it)==='booked'&&it.counts!==false}).forEach(function(it){
-      var left=(it.payments||[]).filter(function(p){return !p.tx});
-      h+=fhRow('',E(it.short||it.name)+'<span class="tag out">not charged</span>',left.length?'due '+left.map(function(p){return E(dShort(p.date))}).join(' and '):'','<span class="out">−'+usd(Math.max((it.total||0)-paidOf(it,out),0))+'</span>');
-    });
-  }else h+='<div class="empty">Waiting for Finance Hub.</div>';
+  }
   h+='</section>';
 
   // Coming up: to-dos, what to book by when, charges on the way, last days to cancel free.
@@ -1246,7 +1251,7 @@ function planHTML(){
   rows.sort(function(a,b){var x=a.d==='now'?'0':a.d==='wait'?'1':a.d,y=b.d==='now'?'0':b.d==='wait'?'1':b.d;return x<y?-1:x>y?1:(a.warn?-1:0)});
   h+='<section class="card wrap-rows"><h2>Coming up</h2>'
     +rows.map(function(r){return fhRow('<span class="when'+(r.d==='now'||r.warn?' warn-t':'')+'">'+(r.d==='now'?'Now':r.d==='wait'?'Waiting':E(dShort(r.d)))+'</span>',E(r.t),r.d==='now'?'':r.d==='wait'?(r.on?'asked '+E(dShort(r.on)):''):daysBetween(today,r.d)+' days',r.amt?'<span class="out">−'+usd(r.amt)+'</span>':'')}).join('')
-    +'</section></div></div>';
+    +'</section></div>';
   return h+'</div></div>';
 }
 function wirePlan(){
