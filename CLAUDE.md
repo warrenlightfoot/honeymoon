@@ -38,8 +38,10 @@ Personal project: never touch work locations or accounts from here (see ~/Person
 
 ## The Plan tab
 - **Burn-down:** money in (received + pledged) as one bar: Spent (red) | Booked, not charged (red hatched) |
-  Still to book (light red, the estimates) | Free (green). A tick marks where received money ends and the pledge
-  begins; a line warns if the plan only works with the pledge. Then the brokerage cash check.
+  Free to spend (green). A tick marks where received money ends and the pledge begins; a line warns if what is
+  booked only fits with the pledge. Then the brokerage cash check.
+- **Estimates never count** (Warren, 2026-12-21): `est` on items not booked yet is shown on the checklist ("~$580")
+  and as one informational total in its header, but is never subtracted or added into any total.
 - **Checklist** (left): every item grouped (Travel, Hotels, Bali, Bangkok, Before you go, On the trip, Wedding),
   ✓ / ○ / ! on the left, real or estimated cost on the right.
 - **Money** (right): In (green); Out (red) split into Wedding, Honeymoon, Overdraft pulls, Not on the checklist yet

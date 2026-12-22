@@ -356,7 +356,6 @@ footer{border-top:1px solid var(--line-2);padding:24px 0 64px;font-size:12.5px;c
 .fh .thermo i{display:block;height:100%}
 .fh .s-spent{background:var(--out)}
 .fh .s-booked{background:repeating-linear-gradient(135deg,var(--out) 0 5px,color-mix(in srgb,var(--out) 55%,transparent) 5px 9px)}
-.fh .s-planned{background:color-mix(in srgb,var(--out) 18%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--out) 40%,transparent)}
 .fh .s-free{background:var(--in)}
 .fh .tick{position:absolute;top:-4px;height:30px;width:2px;background:var(--text);border-radius:1px}
 .fh .tick-l{position:absolute;top:31px;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap}
@@ -1121,16 +1120,16 @@ function paidOf(it,out){
   return s;
 }
 function nextPay(it){var n=null;(it.payments||[]).forEach(function(p){if(!p.tx&&(!n||p.date<n.date))n=p});return n}
-// The whole picture: money in (received + pledged) against spent, booked-not-charged and still-planned.
+// Money in (received + pledged) against what is spent and what is booked but not charged yet.
+// Estimates for things not booked yet are informational only: t.planned is shown, never subtracted.
 function totals(){
   var f=PL.fund||{},out=fundOut(),t={received:f.received||0,pledged:f.pledged_open||0,spent:f.spent||0,left:f.left||0,booked:0,planned:0,honeymoon:0};
   items().forEach(function(it){
     if(it.counts===false)return;var s=st(it);
     if(s==='booked')t.booked+=Math.max((it.total||0)-paidOf(it,out),0);
     else if(s==='todo'||s==='budget')t.planned+=it.est||0;
-    if(it.group!=='Wedding')t.honeymoon+=(s==='paid'||s==='booked')?(it.total||0):(it.est||0);
   });
-  t.all=t.received+t.pledged;t.free=t.all-t.spent-t.booked-t.planned;t.freeCash=t.received-t.spent-t.booked-t.planned;
+  t.all=t.received+t.pledged;t.free=t.all-t.spent-t.booked;t.freeCash=t.received-t.spent-t.booked;
   return t;
 }
 function fhRow(ck,l1,l2,amt,extra){
@@ -1148,16 +1147,16 @@ function planHTML(){
   if(f){
     var tot=Math.max(T.all,0.01),pct=function(x){return (Math.max(x,0)/tot*100).toFixed(2)+'%'},cash=T.received/tot*100;
     var ho=f.holding;
-    h+='<section class="card"><div class="hero-top"><div><div class="sub">Free after everything planned'+info('Money in (received plus pledged), minus what’s spent, what’s booked but not charged, and the estimates for everything still to book.')+'</div>'
+    h+='<section class="card"><div class="hero-top"><div><div class="sub">Free to spend'+info('Money in (received plus the pledge), minus what’s spent and what’s booked but not charged yet. Estimates for things not booked yet are not counted.')+'</div>'
       +'<div class="figure '+(T.free<0?'out':'in')+'">'+(T.free<0?'−':'')+usd(T.free)+'</div></div>'
       +'<div class="sub" style="text-align:right">of <b class="num" style="color:var(--text)">'+usd(T.all)+'</b> in all</div></div>'
-      +'<div class="tw"><div class="thermo" role="img" aria-label="Spent '+usd(T.spent)+', booked '+usd(T.booked)+', planned '+usd(T.planned)+', free '+usd(Math.max(T.free,0))+'">'
+      +'<div class="tw"><div class="thermo" role="img" aria-label="Spent '+usd(T.spent)+', booked '+usd(T.booked)+', free '+usd(Math.max(T.free,0))+'">'
       +(T.spent?'<i class="s-spent" style="width:'+pct(T.spent)+'"></i>':'')+(T.booked?'<i class="s-booked" style="width:'+pct(T.booked)+'"></i>':'')
-      +(T.planned?'<i class="s-planned" style="width:'+pct(T.planned)+'"></i>':'')+(T.free>0?'<i class="s-free" style="width:'+pct(T.free)+'"></i>':'')+'</div>'
+      +(T.free>0?'<i class="s-free" style="width:'+pct(T.free)+'"></i>':'')+'</div>'
       +(T.pledged?'<b class="tick" style="left:calc('+cash.toFixed(2)+'% - 1px)"></b><span class="tick-l" style="left:'+cash.toFixed(2)+'%">'+usd0(T.received)+' here · '+usd0(T.pledged)+' pledged</span>':'')+'</div>'
       +'<div class="key"><span><i class="sw s-spent"></i>Spent <b>'+usd(T.spent)+'</b></span><span><i class="sw s-booked"></i>Booked, not charged <b>'+usd(T.booked)+'</b></span>'
-      +'<span><i class="sw s-planned"></i>Still to book <b>'+usd(T.planned)+'</b></span><span><i class="sw s-free"></i>Free <b>'+usd(Math.max(T.free,0))+'</b></span></div>';
-    if(T.pledged&&T.freeCash<0)h+='<div class="fcheck warn-t">Without the '+usd0(T.pledged)+' pledge, the plan is '+usd(-T.freeCash)+' short.</div>';
+      +'<span><i class="sw s-free"></i>Free <b>'+usd(Math.max(T.free,0))+'</b></span></div>';
+    if(T.pledged&&T.freeCash<0)h+='<div class="fcheck warn-t">Without the '+usd0(T.pledged)+' pledge, what’s booked is '+usd(-T.freeCash)+' more than the money here.</div>';
     if(ho){
       h+=ho.status==='covered'?'<div class="fcheck in">✓ '+usd(T.left)+' left, matching your '+E(ho.name)+' cash'+(Math.abs(ho.cushion)<0.005?' to the penny':' (plus '+usd(ho.cushion)+' of yours)')+'</div>'
         :'<div class="fcheck out">⚠ '+E(ho.name)+' cash is '+usd(-ho.cushion)+' short of what the fund should have. Sort the withdrawals below.</div>';
@@ -1172,12 +1171,12 @@ function planHTML(){
   h+='<div class="split">';
   // Checklist: every item, grouped, with status on the left and money on the right.
   var groups=PL.plan.groups||[],bookable=items().filter(function(it){return st(it)!=='budget'&&it.counts!==false}),done=bookable.filter(function(it){return st(it)==='paid'||st(it)==='booked'}).length;
-  h+='<section class="card"><h2>Checklist <span class="sub">'+done+' of '+bookable.length+' booked · honeymoon '+usd0(T.honeymoon)+' of '+usd0(PL.plan.honeymoon_budget||0)+'</span></h2>';
+  h+='<section class="card"><h2>Checklist <span class="sub">'+done+' of '+bookable.length+' booked · about '+usd0(T.planned)+' more to book (estimates, not counted)</span></h2>';
   groups.forEach(function(g){
     var gi=items().filter(function(it){return it.group===g});if(!gi.length)return;
     var gb=gi.filter(function(it){return st(it)!=='budget'&&it.counts!==false}),gd=gb.filter(function(it){return st(it)==='paid'||st(it)==='booked'}).length;
-    var gsum=gi.reduce(function(s,it){if(it.counts===false)return s;var x=st(it);return s+((x==='paid'||x==='booked')?(it.total||0):(it.est||0))},0);
-    h+='<div class="grp"><span>'+E(g)+'</span><span>'+(gb.length?gd+'/'+gb.length+' · ':'')+usd0(gsum)+'</span></div>';
+    var gsum=gi.reduce(function(s,it){if(it.counts===false)return s;var x=st(it);return s+((x==='paid'||x==='booked')?(it.total||0):0)},0);
+    h+='<div class="grp"><span>'+E(g)+'</span><span>'+(gb.length?gd+'/'+gb.length:'')+(gsum?(gb.length?' · ':'')+usd0(gsum):'')+'</span></div>';
     gi.forEach(function(it){
       var s=st(it),ck,l2=[],amt;
       ck=s==='paid'||s==='booked'?'<span class="ck done">✓</span>':s==='check'?'<span class="ck warn">!</span>':s==='budget'?'<span class="ck budget"></span>':'<span class="ck todo"></span>';
